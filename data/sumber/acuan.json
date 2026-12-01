@@ -1,0 +1,38 @@
+{
+  "harga_btc_usd": [
+    {"waktu": 1725999900, "harga": 57763, "sumber": "https://coins.llama.fi/prices/historical/1725999904/coingecko:bitcoin"},
+    {"waktu": 1729827723, "harga": 68048, "sumber": "https://coins.llama.fi/prices/historical/1729827711/coingecko:bitcoin"}
+  ],
+  "kurs_usd_idr": [
+    {"tanggal": "2024-09-10", "kurs": 15447, "jenis": "JISDOR", "sumber": "https://investortrust.id/macro/40377/kurs-rupiah-ditutup-tergelincir-ke-rp-15447usd-selasa"},
+    {"tanggal": "2024-10-25", "kurs": 15629, "jenis": "JISDOR", "sumber": "https://investasi.kontan.co.id/news/rupiah-jisdor-melemah-023-ke-rp-15629-per-dolar-as-pada-jumat-2510"}
+  ],
+  "label": [
+    {"alamat": "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d", "nama": "Indodax, dompet panas (indikasi)", "jenis": "bursa_dn", "keyakinan": "sedang",
+     "dasar": "Sumber penarikan bernilai bulat ke alamat peretas pada 10 September 2024, sesuai uraian SlowMist bahwa dana ditarik dari dompet panas Indodax dengan kembalian kembali ke Indodax.",
+     "sumber": "https://dailyhodl.com/2024/09/11/crypto-exchange-hacked-after-150-suspicious-transactions-drain-over-22000000-from-reserves-slowmist/amp/"},
+    {"alamat": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf", "nama": "Penampung peretasan Indodax", "jenis": "peretas", "keyakinan": "tinggi",
+     "dasar": "Dipublikasikan peneliti keamanan sebagai alamat penampung BTC sebesar 25,01 BTC.",
+     "sumber": "https://business2community.com/?p=2827121"}
+  ],
+  "pasar": {
+    "keterangan": "Nilai transaksi aset kripto bulanan (OJK) dan PPh Pasal 22 kripto kumulatif sejak 2022 (DJP). Triliun rupiah.",
+    "transaksi_ojk": [
+      {"bulan": "2025-09", "nilai": 38.61, "sumber": "https://www.jawapos.com/kripto/2511070428/ojk-catat-nilai-transaksi-aset-kripto-tembus-rp-40956-triliun-hingga-oktober-2025"},
+      {"bulan": "2025-10", "nilai": 49.28, "sumber": "https://www.jawapos.com/kripto/2511070428/ojk-catat-nilai-transaksi-aset-kripto-tembus-rp-40956-triliun-hingga-oktober-2025"},
+      {"bulan": "2025-11", "nilai": 37.20, "sumber": "https://www.metrotvnews.com/read/NLMC83Mp-nilai-transaksi-kripto-di-indonesia-turun-2453-cuma-rp3720-triliun-per-november"},
+      {"bulan": "2026-04", "nilai": 22.98, "sumber": "https://investortrust.id/market/105498/jumlah-konsumen-kripto-capai-21-7-juta-hingga-luno-resmi-terdaftar-berikut-daftar-26-pakd-terbaru"},
+      {"bulan": "2026-06", "nilai": 28.58, "sumber": "https://finance.detik.com/fintech/d-8604314/industri-kripto-ri-terus-melonjak-transaksinya-rp-28-t-per-juni-2026"},
+      {"bulan": "2026-07", "nilai": 20.52, "sumber": "https://finance.detik.com/fintech/d-8636301/transaksi-kripto-ri-tembus-rp-20-52-t"},
+      {"bulan": "2026-08", "nilai": 23.16, "sumber": "https://investasi.kontan.co.id/news/ojk-catat-transaksi-kripto-naik-1287-pada-agustus-2026"},
+      {"bulan": "2026-09", "nilai": 30.56, "sumber": "https://investasi.kontan.co.id/news/ojk-catat-transaksi-kripto-naik-3196-pada-september-2026"}
+    ],
+    "pph22_kumulatif_djp": [
+      {"posisi": "2026-02", "nilai": 1.09, "sumber": "https://news.ddtc.co.id/berita/nasional/1818375/terkumpul-rp4811-t-djp-sebut-kontribusi-pajak-digital-terus-tumbuh"},
+      {"posisi": "2026-05", "nilai": 1.18, "sumber": "https://www.metrotvnews.com/read/bVDCPAj6-hingga-mei-2026-djp-kantongi-rp681-triliun-dari-pajak-sektor-digital"},
+      {"posisi": "2026-06", "nilai": 1.21, "sumber": "https://ikpi.or.id/?p=33389"},
+      {"posisi": "2026-08", "nilai": 1.27, "sumber": "https://ikpi.or.id/articles/djp-kumpulkan-penerimaan-pajak-kripto-rp-215-triliun-hingga-agustus-2026"},
+      {"posisi": "2026-09", "nilai": 1.30, "sumber": "https://pajak.go.id/index.php/id/siaran-pers/pajak-ekonomi-digital-tembus-rp5875-triliun-hingga-september-2026"}
+    ]
+  }
+}

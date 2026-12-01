@@ -1,0 +1,34 @@
+name: telusur
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      ambil:
+        description: "Ambil ulang data dari mempool.space"
+        type: boolean
+        default: false
+
+jobs:
+  uji-dan-bangun:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pyyaml pytest
+      - name: Tes tanpa jaringan
+        run: python -m pytest -q
+      - name: Bangun data antarmuka
+        run: python -m mesin.bangun ${{ inputs.ambil && '--ambil' || '' }}
+      - name: Simpan hasil bila data diambil ulang
+        if: ${{ inputs.ambil }}
+        run: |
+          git config user.name "telusur-bot"
+          git config user.email "telusur-bot@users.noreply.github.com"
+          git add web/data data/cache
+          git diff --cached --quiet || git commit -m "Perbarui data dari mempool.space"
+          git push

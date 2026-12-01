@@ -1,0 +1,695 @@
+{
+ "keterangan": "Transaksi Bitcoin alamat penampung peretasan Indodax (10 September 2024). Disalin dari mempool.space API /api/address/{alamat}/txs pada 1 Desember 2026. Skrip mesin/ambil.py dapat mengambil ulang langsung dari sumbernya.",
+ "sumber": "https://mempool.space/api/address/bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf/txs",
+ "alamat_pusat": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+ "transaksi": [
+  {
+   "txid": "09a9b6562d6424787381709e00a6bad9acd9ffcfa4ac5b7e5165d015c7bd733f",
+   "waktu": 1725999904,
+   "masuk": [
+    [
+     "32jpMJyGhhE5jT5vGvBDxWuBeweRwGK4bY",
+     20821250
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1000000
+    ],
+    [
+     "bc1q8hewq205qzxfwful5xn58czepqhvme8rm0v9d7",
+     19820065
+    ]
+   ]
+  },
+  {
+   "txid": "5ee30b62818824b57defaefc410d4d3445a498c23acfd9545f715678bd920e78",
+   "waktu": 1725999904,
+   "masuk": [
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     158440
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     99899200
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     101229
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ],
+    [
+     "bc1q2jczy2fcl3hu3x6kjquylxwep3kg78z6mcxq0u",
+     155165
+    ]
+   ]
+  },
+  {
+   "txid": "7ee2e38538bb3699fb20bfca5bac1f0896761f731cc52c273b700790803a416a",
+   "waktu": 1726000419,
+   "masuk": [
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     292976790
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     32997560
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1quf4e9c42l95f70kva9jzks53uuhwz7tsdshh5u",
+     225971707
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ]
+   ]
+  },
+  {
+   "txid": "1055164120544052421ee46147bf98593626b75704e6c1c35bf699dcaf50f92f",
+   "waktu": 1726001109,
+   "masuk": [
+    [
+     "bc1quf4e9c42l95f70kva9jzks53uuhwz7tsdshh5u",
+     225971707
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1qfdmhkkgftdc3xy3dcvsqqg2h0kp282gu5jh0uq",
+     125970644
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ]
+   ]
+  },
+  {
+   "txid": "5edc4e511365c317ec863ab16fe04356e029c3ad014fd99d0df1010a68698179",
+   "waktu": 1726001109,
+   "masuk": [
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     25074223
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     1612328
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     891721
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     50989200
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     22153693
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1q9mrsadlvcv3rkr8cvu0yy2tv7rn8y7nguwdj8a",
+     715020
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ]
+   ]
+  },
+  {
+   "txid": "f29a78b51fdb5189b35c01fb785c8672b25f820c71b3aab3789da5be62cca39e",
+   "waktu": 1726001109,
+   "masuk": [
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     1698863
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     99978635
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ],
+    [
+     "bc1qgenr2un2pksv7x3vvmy2qac59levw7huwdauw5",
+     1674711
+    ]
+   ]
+  },
+  {
+   "txid": "4f4346b266309cdf14bf571efa8417b418d20e9ec0911b694006338379962707",
+   "waktu": 1726001159,
+   "masuk": [
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     100502107
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ],
+    [
+     "bc1qut434gs68kd77kelwlpsmz2gepedmztvm2eygm",
+     500439
+    ]
+   ]
+  },
+  {
+   "txid": "5c3fea385155b550452992346f4ce4fb2f56a2103a89da86a83aca627b93fa3e",
+   "waktu": 1726005747,
+   "masuk": [
+    [
+     "bc1qfdmhkkgftdc3xy3dcvsqqg2h0kp282gu5jh0uq",
+     125970644
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ],
+    [
+     "bc1qne05hnu2e9pytusm3g93jutd9h43kguljwrrrz",
+     25969579
+    ]
+   ]
+  },
+  {
+   "txid": "391fecdc99cf1087f57593f84a70afd40a5e3f9c4549127359a608d3946aaaad",
+   "waktu": 1726005747,
+   "masuk": [
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     159680244
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1qmvsf9fxaf6n9rkgj9u7r5mfgcxwr7pj4rfgm57",
+     59678576
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ]
+   ]
+  },
+  {
+   "txid": "e54b7d549995311ad57d6c661167577a4f668471c803e93f71f1e72f7dd68b15",
+   "waktu": 1726006317,
+   "masuk": [
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     104520
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     28571830
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     211949120
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     889871830
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     25565
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1000000000
+    ],
+    [
+     "bc1qyk4yrvuhy57gzmz82kxul5386h38xmhcs2w3kp",
+     130516774
+    ]
+   ]
+  },
+  {
+   "txid": "ae764cb1b69fb2c021e384e202b7670d735657e6d5308db23b08487b1f36a00d",
+   "waktu": 1726006317,
+   "masuk": [
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     205579530
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     31506702
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     501465849
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1qw5jpqyqy2y6zctv0jtkcjkm07wpve8p5wzd5ek",
+     438548209
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     300000000
+    ]
+   ]
+  },
+  {
+   "txid": "ca3a167a032ea5f8a544c8ac2b35b9305c84e22cc5aaf3f48ea8e10b85ac58ff",
+   "waktu": 1726006317,
+   "masuk": [
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     197217340
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     198827702
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     300000000
+    ],
+    [
+     "bc1qmcv7np3hay60rt5ykl8sacg2j5hs9fvntgmcl7",
+     96042279
+    ]
+   ]
+  },
+  {
+   "txid": "25e36f2e3d62c8467ff75b6b5e6a2800f10e29c7f0b93db01ceeb059ba893620",
+   "waktu": 1726006317,
+   "masuk": [
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     198989360
+    ],
+    [
+     "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     29277418
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1qj9hatxpudnr2u76lt8ecrgppk6wuqc8q7xxg4d",
+     128264015
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ]
+   ]
+  },
+  {
+   "txid": "2531f706dd890b05829c7a17c83a9a3a9ed28e906a3d7e52170de67b67946233",
+   "waktu": 1729825849,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1000000
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     300000000
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     300000000
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1000000000
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     100000000
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1qwmwrv2u4nvdrwxyyjr5h5prj0uurgxa7pq6asg",
+     108373700
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     2392573500
+    ]
+   ]
+  },
+  {
+   "txid": "300b0520cb26ebbae8e93c9b4551bf331a8e3c9c71fad7e0124097e286a6215e",
+   "waktu": 1729827711,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     2392573500
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1paq4ncuyz9l76jmp6gw7q6s50gssyeelcd2anpjqq9xgayz8jmacq5n48rq",
+     244513500
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     2148048600
+    ]
+   ]
+  },
+  {
+   "txid": "20a36f139f4d0a203cbb55361b4880f9667a8ac07630971542e7e6a72bf82ef6",
+   "waktu": 1729827711,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     2148048600
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1qn2znh3zmv53glt6stgps8s34yyc576lvnj8y64",
+     55532600
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     2092505500
+    ]
+   ]
+  },
+  {
+   "txid": "d20989932ca8c9947c821f1e8242fad3be770e0897038d63a98faae163be1eb9",
+   "waktu": 1729827711,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     2092505500
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1qn2znh3zmv53glt6stgps8s34yyc576lvnj8y64",
+     178029500
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1914467800
+    ]
+   ]
+  },
+  {
+   "txid": "7c3e29f72c87d21d5df571f07d979408651815864f7e8466727831f829541a27",
+   "waktu": 1729827711,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1914467800
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1q4qyqp87d7h3gc08d2vdtd5ysumamtm6kdmja7g",
+     129782800
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1784674700
+    ]
+   ]
+  },
+  {
+   "txid": "88fd457b686eb941e8dd6c1950f16ad6004e9118ae6eb8d496f6ae0e2a9e002f",
+   "waktu": 1729827711,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1784674700
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1qgup2rnhscpcvwv4n237aj888qtdvwehpm2ummy",
+     77171700
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1707492600
+    ]
+   ]
+  },
+  {
+   "txid": "8e2f16008b8ecb9cfa12507df9fe53d465fe7e7f8f4aaba3492752717e975607",
+   "waktu": 1729827711,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1707492600
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1qm57z6ufuvyv9gkvmayg8ex03qxm4t0duryt7xj",
+     100658300
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1606825200
+    ]
+   ]
+  },
+  {
+   "txid": "08bcb9a9ae7d4088574900d3de89a2cb58145506f80958a01857b43a0f878a1e",
+   "waktu": 1729827711,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1606825200
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1qn2znh3zmv53glt6stgps8s34yyc576lvnj8y64",
+     187007700
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1419806600
+    ]
+   ]
+  },
+  {
+   "txid": "3722b4e3354b9c4edbb398df20a0932e7323b9a80a8118d72843b0e1c196b6a4",
+   "waktu": 1729827711,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1419806600
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1qgup2rnhscpcvwv4n237aj888qtdvwehpm2ummy",
+     77043800
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1342750100
+    ]
+   ]
+  },
+  {
+   "txid": "18bc26264927e9adb4061eb96e7285346dcfbecf0834c7b497a110a458886b48",
+   "waktu": 1729827711,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1342750100
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1qn2znh3zmv53glt6stgps8s34yyc576lvnj8y64",
+     234072900
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1108665700
+    ]
+   ]
+  },
+  {
+   "txid": "6563d93c343e8779ab8ffdb281e059b8bbdac96ce2d13014517a1c701f05e1e0",
+   "waktu": 1729827711,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     1108665700
+    ]
+   ],
+   "keluar": [
+    [
+     "1LNY4DA9jqy2etFmy3KujnLj4BsuyhfZsA",
+     274935000
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     833719000
+    ]
+   ]
+  },
+  {
+   "txid": "e00862fe85d90ac24800160d3b139d1e841ea398fff912825b14a8acbc3173d7",
+   "waktu": 1729827711,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     833719000
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1pcmfllg5ldcdpyzcesarx4vgdwulvjc9gqqktfn74y7e8aelzcmdqtqfx88",
+     66244400
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     767462200
+    ]
+   ]
+  },
+  {
+   "txid": "36cdd279e0535e2b00548635b3f1db7f692b70c8a62c6c706e842ce24b5107a7",
+   "waktu": 1729828868,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     767462200
+    ]
+   ],
+   "keluar": [
+    [
+     "12WSHw4v7Vgzdt8aR3fzu6Gr3pfxCbXoc9",
+     306020000
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     461429600
+    ]
+   ]
+  },
+  {
+   "txid": "fd92792c80abd9709ac2263c5057643c074cf05e29efaa8bd7d164c9f0f80910",
+   "waktu": 1729828868,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     461429600
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     171119000
+    ],
+    [
+     "1BTUCcBzqr6ncF1vbwURSQ4f56sRHLiezg",
+     290298000
+    ]
+   ]
+  },
+  {
+   "txid": "9c01ceb248da52d3e4e3855290b551f8886ae1ed11ad5aed6e33e20e078356f8",
+   "waktu": 1729829501,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     171119000
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1qgup2rnhscpcvwv4n237aj888qtdvwehpm2ummy",
+     77232400
+    ],
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     93879100
+    ]
+   ]
+  },
+  {
+   "txid": "4f90b593f6010b307980a3c9b28eb215037eba6c51969f3f40d2cc83602a79fc",
+   "waktu": 1729830413,
+   "masuk": [
+    [
+     "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     93879100
+    ]
+   ],
+   "keluar": [
+    [
+     "bc1qgup2rnhscpcvwv4n237aj888qtdvwehpm2ummy",
+     93872200
+    ]
+   ]
+  }
+ ]
+}

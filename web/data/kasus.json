@@ -1,0 +1,2166 @@
+{
+ "dibangun": "2026-12-01 15:48 WIB",
+ "kasus": [
+  {
+   "id": "indodax-2024",
+   "nama": "Peretasan dompet Indodax, Bitcoin",
+   "data": "nyata",
+   "pusat": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+   "simpul": [
+    {
+     "id": "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     "label": "1JUToC…jT1d",
+     "alamat": "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     "jenis": "bursa_dn",
+     "kombo": "G_1JUToCyR",
+     "peran": "asal",
+     "keyakinan": "tinggi",
+     "dasar": "Sumber penarikan bernilai bulat ke alamat peretas pada 10 September 2024, sesuai uraian SlowMist bahwa dana ditarik dari dompet panas Indodax dengan kembalian kembali ke Indodax.",
+     "sat": 2300000000
+    },
+    {
+     "id": "bc1q2jczy2fcl3hu3x6kjquylxwep3kg78z6mcxq0u",
+     "label": "bc1q2j…xq0u",
+     "alamat": "bc1q2jczy2fcl3hu3x6kjquylxwep3kg78z6mcxq0u",
+     "jenis": "bursa_dn",
+     "kombo": "G_1JUToCyR",
+     "peran": "kembalian",
+     "keyakinan": "sedang",
+     "dasar": "kembalian bernilai tidak bulat",
+     "sat": 0
+    },
+    {
+     "id": "bc1q9mrsadlvcv3rkr8cvu0yy2tv7rn8y7nguwdj8a",
+     "label": "bc1q9m…dj8a",
+     "alamat": "bc1q9mrsadlvcv3rkr8cvu0yy2tv7rn8y7nguwdj8a",
+     "jenis": "bursa_dn",
+     "kombo": "G_1JUToCyR",
+     "peran": "kembalian",
+     "keyakinan": "sedang",
+     "dasar": "kembalian bernilai tidak bulat",
+     "sat": 0
+    },
+    {
+     "id": "bc1qfdmhkkgftdc3xy3dcvsqqg2h0kp282gu5jh0uq",
+     "label": "bc1qfd…h0uq",
+     "alamat": "bc1qfdmhkkgftdc3xy3dcvsqqg2h0kp282gu5jh0uq",
+     "jenis": "bursa_dn",
+     "kombo": "G_1JUToCyR",
+     "peran": "kembalian",
+     "keyakinan": "tinggi",
+     "dasar": "kembalian bernilai tidak bulat; dibelanjakan lagi ke alamat yang sama",
+     "sat": 100000000
+    },
+    {
+     "id": "bc1qgenr2un2pksv7x3vvmy2qac59levw7huwdauw5",
+     "label": "bc1qge…auw5",
+     "alamat": "bc1qgenr2un2pksv7x3vvmy2qac59levw7huwdauw5",
+     "jenis": "bursa_dn",
+     "kombo": "G_1JUToCyR",
+     "peran": "kembalian",
+     "keyakinan": "sedang",
+     "dasar": "kembalian bernilai tidak bulat",
+     "sat": 0
+    },
+    {
+     "id": "bc1qj9hatxpudnr2u76lt8ecrgppk6wuqc8q7xxg4d",
+     "label": "bc1qj9…xg4d",
+     "alamat": "bc1qj9hatxpudnr2u76lt8ecrgppk6wuqc8q7xxg4d",
+     "jenis": "bursa_dn",
+     "kombo": "G_1JUToCyR",
+     "peran": "kembalian",
+     "keyakinan": "sedang",
+     "dasar": "kembalian bernilai tidak bulat",
+     "sat": 0
+    },
+    {
+     "id": "bc1qmcv7np3hay60rt5ykl8sacg2j5hs9fvntgmcl7",
+     "label": "bc1qmc…mcl7",
+     "alamat": "bc1qmcv7np3hay60rt5ykl8sacg2j5hs9fvntgmcl7",
+     "jenis": "bursa_dn",
+     "kombo": "G_1JUToCyR",
+     "peran": "kembalian",
+     "keyakinan": "sedang",
+     "dasar": "kembalian bernilai tidak bulat",
+     "sat": 0
+    },
+    {
+     "id": "bc1qmvsf9fxaf6n9rkgj9u7r5mfgcxwr7pj4rfgm57",
+     "label": "bc1qmv…gm57",
+     "alamat": "bc1qmvsf9fxaf6n9rkgj9u7r5mfgcxwr7pj4rfgm57",
+     "jenis": "bursa_dn",
+     "kombo": "G_1JUToCyR",
+     "peran": "kembalian",
+     "keyakinan": "sedang",
+     "dasar": "kembalian bernilai tidak bulat",
+     "sat": 0
+    },
+    {
+     "id": "bc1qne05hnu2e9pytusm3g93jutd9h43kguljwrrrz",
+     "label": "bc1qne…rrrz",
+     "alamat": "bc1qne05hnu2e9pytusm3g93jutd9h43kguljwrrrz",
+     "jenis": "bursa_dn",
+     "kombo": "G_1JUToCyR",
+     "peran": "kembalian",
+     "keyakinan": "sedang",
+     "dasar": "kembalian bernilai tidak bulat",
+     "sat": 0
+    },
+    {
+     "id": "bc1quf4e9c42l95f70kva9jzks53uuhwz7tsdshh5u",
+     "label": "bc1quf…hh5u",
+     "alamat": "bc1quf4e9c42l95f70kva9jzks53uuhwz7tsdshh5u",
+     "jenis": "bursa_dn",
+     "kombo": "G_1JUToCyR",
+     "peran": "kembalian",
+     "keyakinan": "tinggi",
+     "dasar": "kembalian bernilai tidak bulat; dibelanjakan lagi ke alamat yang sama",
+     "sat": 100000000
+    },
+    {
+     "id": "bc1qut434gs68kd77kelwlpsmz2gepedmztvm2eygm",
+     "label": "bc1qut…eygm",
+     "alamat": "bc1qut434gs68kd77kelwlpsmz2gepedmztvm2eygm",
+     "jenis": "bursa_dn",
+     "kombo": "G_1JUToCyR",
+     "peran": "kembalian",
+     "keyakinan": "sedang",
+     "dasar": "kembalian bernilai tidak bulat",
+     "sat": 0
+    },
+    {
+     "id": "bc1qw5jpqyqy2y6zctv0jtkcjkm07wpve8p5wzd5ek",
+     "label": "bc1qw5…d5ek",
+     "alamat": "bc1qw5jpqyqy2y6zctv0jtkcjkm07wpve8p5wzd5ek",
+     "jenis": "bursa_dn",
+     "kombo": "G_1JUToCyR",
+     "peran": "kembalian",
+     "keyakinan": "sedang",
+     "dasar": "kembalian bernilai tidak bulat",
+     "sat": 0
+    },
+    {
+     "id": "bc1qyk4yrvuhy57gzmz82kxul5386h38xmhcs2w3kp",
+     "label": "bc1qyk…w3kp",
+     "alamat": "bc1qyk4yrvuhy57gzmz82kxul5386h38xmhcs2w3kp",
+     "jenis": "bursa_dn",
+     "kombo": "G_1JUToCyR",
+     "peran": "kembalian",
+     "keyakinan": "sedang",
+     "dasar": "kembalian bernilai tidak bulat",
+     "sat": 0
+    },
+    {
+     "id": "32jpMJyGhhE5jT5vGvBDxWuBeweRwGK4bY",
+     "label": "32jpMJ…K4bY",
+     "alamat": "32jpMJyGhhE5jT5vGvBDxWuBeweRwGK4bY",
+     "jenis": "tak_berlabel",
+     "kombo": "G_32jpMJyG",
+     "peran": "asal",
+     "keyakinan": "tinggi",
+     "dasar": "alamat pengirim",
+     "sat": 1000000
+    },
+    {
+     "id": "bc1q8hewq205qzxfwful5xn58czepqhvme8rm0v9d7",
+     "label": "bc1q8h…v9d7",
+     "alamat": "bc1q8hewq205qzxfwful5xn58czepqhvme8rm0v9d7",
+     "jenis": "tak_berlabel",
+     "kombo": "G_32jpMJyG",
+     "peran": "kembalian",
+     "keyakinan": "sedang",
+     "dasar": "kembalian bernilai tidak bulat",
+     "sat": 0
+    },
+    {
+     "id": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "label": "Penampung peretasan Indodax",
+     "alamat": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "jenis": "peretas",
+     "keyakinan": "tinggi",
+     "dasar": "Dipublikasikan peneliti keamanan sebagai alamat penampung BTC sebesar 25,01 BTC.",
+     "sat": 2501000000
+    },
+    {
+     "id": "T_2531f706dd890b05829c7a17c83a9a3a9ed28e906a3d7e52170de67b67946233",
+     "label": "Langkah 1",
+     "txid": "2531f706dd890b05829c7a17c83a9a3a9ed28e906a3d7e52170de67b67946233",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 0,
+     "waktu": 1729825849,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 13,
+     "sat": 108373700
+    },
+    {
+     "id": "T_300b0520cb26ebbae8e93c9b4551bf331a8e3c9c71fad7e0124097e286a6215e",
+     "label": "Langkah 2",
+     "txid": "300b0520cb26ebbae8e93c9b4551bf331a8e3c9c71fad7e0124097e286a6215e",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 1,
+     "waktu": 1729827711,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 1,
+     "sat": 244513500
+    },
+    {
+     "id": "T_20a36f139f4d0a203cbb55361b4880f9667a8ac07630971542e7e6a72bf82ef6",
+     "label": "Langkah 3",
+     "txid": "20a36f139f4d0a203cbb55361b4880f9667a8ac07630971542e7e6a72bf82ef6",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 2,
+     "waktu": 1729827711,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 1,
+     "sat": 55532600
+    },
+    {
+     "id": "T_d20989932ca8c9947c821f1e8242fad3be770e0897038d63a98faae163be1eb9",
+     "label": "Langkah 4",
+     "txid": "d20989932ca8c9947c821f1e8242fad3be770e0897038d63a98faae163be1eb9",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 3,
+     "waktu": 1729827711,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 1,
+     "sat": 178029500
+    },
+    {
+     "id": "T_7c3e29f72c87d21d5df571f07d979408651815864f7e8466727831f829541a27",
+     "label": "Langkah 5",
+     "txid": "7c3e29f72c87d21d5df571f07d979408651815864f7e8466727831f829541a27",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 4,
+     "waktu": 1729827711,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 1,
+     "sat": 129782800
+    },
+    {
+     "id": "T_88fd457b686eb941e8dd6c1950f16ad6004e9118ae6eb8d496f6ae0e2a9e002f",
+     "label": "Langkah 6",
+     "txid": "88fd457b686eb941e8dd6c1950f16ad6004e9118ae6eb8d496f6ae0e2a9e002f",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 5,
+     "waktu": 1729827711,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 1,
+     "sat": 77171700
+    },
+    {
+     "id": "T_8e2f16008b8ecb9cfa12507df9fe53d465fe7e7f8f4aaba3492752717e975607",
+     "label": "Langkah 7",
+     "txid": "8e2f16008b8ecb9cfa12507df9fe53d465fe7e7f8f4aaba3492752717e975607",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 6,
+     "waktu": 1729827711,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 1,
+     "sat": 100658300
+    },
+    {
+     "id": "T_08bcb9a9ae7d4088574900d3de89a2cb58145506f80958a01857b43a0f878a1e",
+     "label": "Langkah 8",
+     "txid": "08bcb9a9ae7d4088574900d3de89a2cb58145506f80958a01857b43a0f878a1e",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 7,
+     "waktu": 1729827711,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 1,
+     "sat": 187007700
+    },
+    {
+     "id": "T_3722b4e3354b9c4edbb398df20a0932e7323b9a80a8118d72843b0e1c196b6a4",
+     "label": "Langkah 9",
+     "txid": "3722b4e3354b9c4edbb398df20a0932e7323b9a80a8118d72843b0e1c196b6a4",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 8,
+     "waktu": 1729827711,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 1,
+     "sat": 77043800
+    },
+    {
+     "id": "T_18bc26264927e9adb4061eb96e7285346dcfbecf0834c7b497a110a458886b48",
+     "label": "Langkah 10",
+     "txid": "18bc26264927e9adb4061eb96e7285346dcfbecf0834c7b497a110a458886b48",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 9,
+     "waktu": 1729827711,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 1,
+     "sat": 234072900
+    },
+    {
+     "id": "T_6563d93c343e8779ab8ffdb281e059b8bbdac96ce2d13014517a1c701f05e1e0",
+     "label": "Langkah 11",
+     "txid": "6563d93c343e8779ab8ffdb281e059b8bbdac96ce2d13014517a1c701f05e1e0",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 10,
+     "waktu": 1729827711,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 1,
+     "sat": 274935000
+    },
+    {
+     "id": "T_e00862fe85d90ac24800160d3b139d1e841ea398fff912825b14a8acbc3173d7",
+     "label": "Langkah 12",
+     "txid": "e00862fe85d90ac24800160d3b139d1e841ea398fff912825b14a8acbc3173d7",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 11,
+     "waktu": 1729827711,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 1,
+     "sat": 66244400
+    },
+    {
+     "id": "T_36cdd279e0535e2b00548635b3f1db7f692b70c8a62c6c706e842ce24b5107a7",
+     "label": "Langkah 13",
+     "txid": "36cdd279e0535e2b00548635b3f1db7f692b70c8a62c6c706e842ce24b5107a7",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 12,
+     "waktu": 1729828868,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 1,
+     "sat": 306020000
+    },
+    {
+     "id": "T_fd92792c80abd9709ac2263c5057643c074cf05e29efaa8bd7d164c9f0f80910",
+     "label": "Langkah 14",
+     "txid": "fd92792c80abd9709ac2263c5057643c074cf05e29efaa8bd7d164c9f0f80910",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 13,
+     "waktu": 1729828868,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 1,
+     "sat": 290298000
+    },
+    {
+     "id": "T_9c01ceb248da52d3e4e3855290b551f8886ae1ed11ad5aed6e33e20e078356f8",
+     "label": "Langkah 15",
+     "txid": "9c01ceb248da52d3e4e3855290b551f8886ae1ed11ad5aed6e33e20e078356f8",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 14,
+     "waktu": 1729829501,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 1,
+     "sat": 77232400
+    },
+    {
+     "id": "T_4f90b593f6010b307980a3c9b28eb215037eba6c51969f3f40d2cc83602a79fc",
+     "label": "Langkah 16",
+     "txid": "4f90b593f6010b307980a3c9b28eb215037eba6c51969f3f40d2cc83602a79fc",
+     "jenis": "transaksi",
+     "kombo": "K_RANTAI",
+     "urutan": 15,
+     "waktu": 1729830413,
+     "keyakinan": "tinggi",
+     "dasar": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "masukan": 1,
+     "sat": 93872200
+    },
+    {
+     "id": "bc1qn2znh3zmv53glt6stgps8s34yyc576lvnj8y64",
+     "label": "bc1qn2…8y64",
+     "alamat": "bc1qn2znh3zmv53glt6stgps8s34yyc576lvnj8y64",
+     "jenis": "penerima_berulang",
+     "keyakinan": "sedang",
+     "dasar": "penerima berulang dari rantai yang sama",
+     "kali": 4,
+     "sat": 654642700
+    },
+    {
+     "id": "bc1qgup2rnhscpcvwv4n237aj888qtdvwehpm2ummy",
+     "label": "bc1qgu…ummy",
+     "alamat": "bc1qgup2rnhscpcvwv4n237aj888qtdvwehpm2ummy",
+     "jenis": "penerima_berulang",
+     "keyakinan": "sedang",
+     "dasar": "penerima berulang dari rantai yang sama",
+     "kali": 4,
+     "sat": 325320100
+    },
+    {
+     "id": "12WSHw4v7Vgzdt8aR3fzu6Gr3pfxCbXoc9",
+     "label": "12WSHw…Xoc9",
+     "alamat": "12WSHw4v7Vgzdt8aR3fzu6Gr3pfxCbXoc9",
+     "jenis": "tak_berlabel",
+     "keyakinan": "rendah",
+     "dasar": "penerima tunggal",
+     "kali": 1,
+     "sat": 306020000
+    },
+    {
+     "id": "1BTUCcBzqr6ncF1vbwURSQ4f56sRHLiezg",
+     "label": "1BTUCc…iezg",
+     "alamat": "1BTUCcBzqr6ncF1vbwURSQ4f56sRHLiezg",
+     "jenis": "tak_berlabel",
+     "keyakinan": "rendah",
+     "dasar": "penerima tunggal",
+     "kali": 1,
+     "sat": 290298000
+    },
+    {
+     "id": "1LNY4DA9jqy2etFmy3KujnLj4BsuyhfZsA",
+     "label": "1LNY4D…fZsA",
+     "alamat": "1LNY4DA9jqy2etFmy3KujnLj4BsuyhfZsA",
+     "jenis": "tak_berlabel",
+     "keyakinan": "rendah",
+     "dasar": "penerima tunggal",
+     "kali": 1,
+     "sat": 274935000
+    },
+    {
+     "id": "bc1paq4ncuyz9l76jmp6gw7q6s50gssyeelcd2anpjqq9xgayz8jmacq5n48rq",
+     "label": "bc1paq…48rq",
+     "alamat": "bc1paq4ncuyz9l76jmp6gw7q6s50gssyeelcd2anpjqq9xgayz8jmacq5n48rq",
+     "jenis": "tak_berlabel",
+     "keyakinan": "rendah",
+     "dasar": "penerima tunggal",
+     "kali": 1,
+     "sat": 244513500
+    },
+    {
+     "id": "bc1q4qyqp87d7h3gc08d2vdtd5ysumamtm6kdmja7g",
+     "label": "bc1q4q…ja7g",
+     "alamat": "bc1q4qyqp87d7h3gc08d2vdtd5ysumamtm6kdmja7g",
+     "jenis": "tak_berlabel",
+     "keyakinan": "rendah",
+     "dasar": "penerima tunggal",
+     "kali": 1,
+     "sat": 129782800
+    },
+    {
+     "id": "bc1qwmwrv2u4nvdrwxyyjr5h5prj0uurgxa7pq6asg",
+     "label": "bc1qwm…6asg",
+     "alamat": "bc1qwmwrv2u4nvdrwxyyjr5h5prj0uurgxa7pq6asg",
+     "jenis": "tak_berlabel",
+     "keyakinan": "rendah",
+     "dasar": "penerima tunggal",
+     "kali": 1,
+     "sat": 108373700
+    },
+    {
+     "id": "bc1qm57z6ufuvyv9gkvmayg8ex03qxm4t0duryt7xj",
+     "label": "bc1qm5…t7xj",
+     "alamat": "bc1qm57z6ufuvyv9gkvmayg8ex03qxm4t0duryt7xj",
+     "jenis": "tak_berlabel",
+     "keyakinan": "rendah",
+     "dasar": "penerima tunggal",
+     "kali": 1,
+     "sat": 100658300
+    },
+    {
+     "id": "bc1pcmfllg5ldcdpyzcesarx4vgdwulvjc9gqqktfn74y7e8aelzcmdqtqfx88",
+     "label": "bc1pcm…fx88",
+     "alamat": "bc1pcmfllg5ldcdpyzcesarx4vgdwulvjc9gqqktfn74y7e8aelzcmdqtqfx88",
+     "jenis": "tak_berlabel",
+     "keyakinan": "rendah",
+     "dasar": "penerima tunggal",
+     "kali": 1,
+     "sat": 66244400
+    }
+   ],
+   "sisi": [
+    {
+     "dari": "32jpMJyGhhE5jT5vGvBDxWuBeweRwGK4bY",
+     "ke": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "sat": 1000000,
+     "txid": "09a9b6562d6424787381709e00a6bad9acd9ffcfa4ac5b7e5165d015c7bd733f",
+     "waktu": 1725999904,
+     "jenis": "masuk"
+    },
+    {
+     "dari": "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     "ke": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "sat": 100000000,
+     "txid": "5ee30b62818824b57defaefc410d4d3445a498c23acfd9545f715678bd920e78",
+     "waktu": 1725999904,
+     "jenis": "masuk"
+    },
+    {
+     "dari": "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     "ke": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "sat": 100000000,
+     "txid": "7ee2e38538bb3699fb20bfca5bac1f0896761f731cc52c273b700790803a416a",
+     "waktu": 1726000419,
+     "jenis": "masuk"
+    },
+    {
+     "dari": "bc1quf4e9c42l95f70kva9jzks53uuhwz7tsdshh5u",
+     "ke": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "sat": 100000000,
+     "txid": "1055164120544052421ee46147bf98593626b75704e6c1c35bf699dcaf50f92f",
+     "waktu": 1726001109,
+     "jenis": "masuk"
+    },
+    {
+     "dari": "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     "ke": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "sat": 100000000,
+     "txid": "5edc4e511365c317ec863ab16fe04356e029c3ad014fd99d0df1010a68698179",
+     "waktu": 1726001109,
+     "jenis": "masuk"
+    },
+    {
+     "dari": "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     "ke": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "sat": 100000000,
+     "txid": "f29a78b51fdb5189b35c01fb785c8672b25f820c71b3aab3789da5be62cca39e",
+     "waktu": 1726001109,
+     "jenis": "masuk"
+    },
+    {
+     "dari": "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     "ke": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "sat": 100000000,
+     "txid": "4f4346b266309cdf14bf571efa8417b418d20e9ec0911b694006338379962707",
+     "waktu": 1726001159,
+     "jenis": "masuk"
+    },
+    {
+     "dari": "bc1qfdmhkkgftdc3xy3dcvsqqg2h0kp282gu5jh0uq",
+     "ke": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "sat": 100000000,
+     "txid": "5c3fea385155b550452992346f4ce4fb2f56a2103a89da86a83aca627b93fa3e",
+     "waktu": 1726005747,
+     "jenis": "masuk"
+    },
+    {
+     "dari": "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     "ke": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "sat": 100000000,
+     "txid": "391fecdc99cf1087f57593f84a70afd40a5e3f9c4549127359a608d3946aaaad",
+     "waktu": 1726005747,
+     "jenis": "masuk"
+    },
+    {
+     "dari": "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     "ke": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "sat": 1000000000,
+     "txid": "e54b7d549995311ad57d6c661167577a4f668471c803e93f71f1e72f7dd68b15",
+     "waktu": 1726006317,
+     "jenis": "masuk"
+    },
+    {
+     "dari": "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     "ke": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "sat": 300000000,
+     "txid": "ae764cb1b69fb2c021e384e202b7670d735657e6d5308db23b08487b1f36a00d",
+     "waktu": 1726006317,
+     "jenis": "masuk"
+    },
+    {
+     "dari": "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     "ke": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "sat": 300000000,
+     "txid": "ca3a167a032ea5f8a544c8ac2b35b9305c84e22cc5aaf3f48ea8e10b85ac58ff",
+     "waktu": 1726006317,
+     "jenis": "masuk"
+    },
+    {
+     "dari": "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+     "ke": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "sat": 100000000,
+     "txid": "25e36f2e3d62c8467ff75b6b5e6a2800f10e29c7f0b93db01ceeb059ba893620",
+     "waktu": 1726006317,
+     "jenis": "masuk"
+    },
+    {
+     "dari": "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+     "ke": "T_2531f706dd890b05829c7a17c83a9a3a9ed28e906a3d7e52170de67b67946233",
+     "sat": 2501000000,
+     "txid": "2531f706dd890b05829c7a17c83a9a3a9ed28e906a3d7e52170de67b67946233",
+     "waktu": 1729825849,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_2531f706dd890b05829c7a17c83a9a3a9ed28e906a3d7e52170de67b67946233",
+     "ke": "bc1qwmwrv2u4nvdrwxyyjr5h5prj0uurgxa7pq6asg",
+     "sat": 108373700,
+     "txid": "2531f706dd890b05829c7a17c83a9a3a9ed28e906a3d7e52170de67b67946233",
+     "waktu": 1729825849,
+     "jenis": "kupas"
+    },
+    {
+     "dari": "T_2531f706dd890b05829c7a17c83a9a3a9ed28e906a3d7e52170de67b67946233",
+     "ke": "T_300b0520cb26ebbae8e93c9b4551bf331a8e3c9c71fad7e0124097e286a6215e",
+     "sat": 2392573500,
+     "txid": "300b0520cb26ebbae8e93c9b4551bf331a8e3c9c71fad7e0124097e286a6215e",
+     "waktu": 1729827711,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_300b0520cb26ebbae8e93c9b4551bf331a8e3c9c71fad7e0124097e286a6215e",
+     "ke": "bc1paq4ncuyz9l76jmp6gw7q6s50gssyeelcd2anpjqq9xgayz8jmacq5n48rq",
+     "sat": 244513500,
+     "txid": "300b0520cb26ebbae8e93c9b4551bf331a8e3c9c71fad7e0124097e286a6215e",
+     "waktu": 1729827711,
+     "jenis": "kupas"
+    },
+    {
+     "dari": "T_300b0520cb26ebbae8e93c9b4551bf331a8e3c9c71fad7e0124097e286a6215e",
+     "ke": "T_20a36f139f4d0a203cbb55361b4880f9667a8ac07630971542e7e6a72bf82ef6",
+     "sat": 2148048600,
+     "txid": "20a36f139f4d0a203cbb55361b4880f9667a8ac07630971542e7e6a72bf82ef6",
+     "waktu": 1729827711,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_20a36f139f4d0a203cbb55361b4880f9667a8ac07630971542e7e6a72bf82ef6",
+     "ke": "bc1qn2znh3zmv53glt6stgps8s34yyc576lvnj8y64",
+     "sat": 55532600,
+     "txid": "20a36f139f4d0a203cbb55361b4880f9667a8ac07630971542e7e6a72bf82ef6",
+     "waktu": 1729827711,
+     "jenis": "kupas"
+    },
+    {
+     "dari": "T_20a36f139f4d0a203cbb55361b4880f9667a8ac07630971542e7e6a72bf82ef6",
+     "ke": "T_d20989932ca8c9947c821f1e8242fad3be770e0897038d63a98faae163be1eb9",
+     "sat": 2092505500,
+     "txid": "d20989932ca8c9947c821f1e8242fad3be770e0897038d63a98faae163be1eb9",
+     "waktu": 1729827711,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_d20989932ca8c9947c821f1e8242fad3be770e0897038d63a98faae163be1eb9",
+     "ke": "bc1qn2znh3zmv53glt6stgps8s34yyc576lvnj8y64",
+     "sat": 178029500,
+     "txid": "d20989932ca8c9947c821f1e8242fad3be770e0897038d63a98faae163be1eb9",
+     "waktu": 1729827711,
+     "jenis": "kupas"
+    },
+    {
+     "dari": "T_d20989932ca8c9947c821f1e8242fad3be770e0897038d63a98faae163be1eb9",
+     "ke": "T_7c3e29f72c87d21d5df571f07d979408651815864f7e8466727831f829541a27",
+     "sat": 1914467800,
+     "txid": "7c3e29f72c87d21d5df571f07d979408651815864f7e8466727831f829541a27",
+     "waktu": 1729827711,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_7c3e29f72c87d21d5df571f07d979408651815864f7e8466727831f829541a27",
+     "ke": "bc1q4qyqp87d7h3gc08d2vdtd5ysumamtm6kdmja7g",
+     "sat": 129782800,
+     "txid": "7c3e29f72c87d21d5df571f07d979408651815864f7e8466727831f829541a27",
+     "waktu": 1729827711,
+     "jenis": "kupas"
+    },
+    {
+     "dari": "T_7c3e29f72c87d21d5df571f07d979408651815864f7e8466727831f829541a27",
+     "ke": "T_88fd457b686eb941e8dd6c1950f16ad6004e9118ae6eb8d496f6ae0e2a9e002f",
+     "sat": 1784674700,
+     "txid": "88fd457b686eb941e8dd6c1950f16ad6004e9118ae6eb8d496f6ae0e2a9e002f",
+     "waktu": 1729827711,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_88fd457b686eb941e8dd6c1950f16ad6004e9118ae6eb8d496f6ae0e2a9e002f",
+     "ke": "bc1qgup2rnhscpcvwv4n237aj888qtdvwehpm2ummy",
+     "sat": 77171700,
+     "txid": "88fd457b686eb941e8dd6c1950f16ad6004e9118ae6eb8d496f6ae0e2a9e002f",
+     "waktu": 1729827711,
+     "jenis": "kupas"
+    },
+    {
+     "dari": "T_88fd457b686eb941e8dd6c1950f16ad6004e9118ae6eb8d496f6ae0e2a9e002f",
+     "ke": "T_8e2f16008b8ecb9cfa12507df9fe53d465fe7e7f8f4aaba3492752717e975607",
+     "sat": 1707492600,
+     "txid": "8e2f16008b8ecb9cfa12507df9fe53d465fe7e7f8f4aaba3492752717e975607",
+     "waktu": 1729827711,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_8e2f16008b8ecb9cfa12507df9fe53d465fe7e7f8f4aaba3492752717e975607",
+     "ke": "bc1qm57z6ufuvyv9gkvmayg8ex03qxm4t0duryt7xj",
+     "sat": 100658300,
+     "txid": "8e2f16008b8ecb9cfa12507df9fe53d465fe7e7f8f4aaba3492752717e975607",
+     "waktu": 1729827711,
+     "jenis": "kupas"
+    },
+    {
+     "dari": "T_8e2f16008b8ecb9cfa12507df9fe53d465fe7e7f8f4aaba3492752717e975607",
+     "ke": "T_08bcb9a9ae7d4088574900d3de89a2cb58145506f80958a01857b43a0f878a1e",
+     "sat": 1606825200,
+     "txid": "08bcb9a9ae7d4088574900d3de89a2cb58145506f80958a01857b43a0f878a1e",
+     "waktu": 1729827711,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_08bcb9a9ae7d4088574900d3de89a2cb58145506f80958a01857b43a0f878a1e",
+     "ke": "bc1qn2znh3zmv53glt6stgps8s34yyc576lvnj8y64",
+     "sat": 187007700,
+     "txid": "08bcb9a9ae7d4088574900d3de89a2cb58145506f80958a01857b43a0f878a1e",
+     "waktu": 1729827711,
+     "jenis": "kupas"
+    },
+    {
+     "dari": "T_08bcb9a9ae7d4088574900d3de89a2cb58145506f80958a01857b43a0f878a1e",
+     "ke": "T_3722b4e3354b9c4edbb398df20a0932e7323b9a80a8118d72843b0e1c196b6a4",
+     "sat": 1419806600,
+     "txid": "3722b4e3354b9c4edbb398df20a0932e7323b9a80a8118d72843b0e1c196b6a4",
+     "waktu": 1729827711,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_3722b4e3354b9c4edbb398df20a0932e7323b9a80a8118d72843b0e1c196b6a4",
+     "ke": "bc1qgup2rnhscpcvwv4n237aj888qtdvwehpm2ummy",
+     "sat": 77043800,
+     "txid": "3722b4e3354b9c4edbb398df20a0932e7323b9a80a8118d72843b0e1c196b6a4",
+     "waktu": 1729827711,
+     "jenis": "kupas"
+    },
+    {
+     "dari": "T_3722b4e3354b9c4edbb398df20a0932e7323b9a80a8118d72843b0e1c196b6a4",
+     "ke": "T_18bc26264927e9adb4061eb96e7285346dcfbecf0834c7b497a110a458886b48",
+     "sat": 1342750100,
+     "txid": "18bc26264927e9adb4061eb96e7285346dcfbecf0834c7b497a110a458886b48",
+     "waktu": 1729827711,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_18bc26264927e9adb4061eb96e7285346dcfbecf0834c7b497a110a458886b48",
+     "ke": "bc1qn2znh3zmv53glt6stgps8s34yyc576lvnj8y64",
+     "sat": 234072900,
+     "txid": "18bc26264927e9adb4061eb96e7285346dcfbecf0834c7b497a110a458886b48",
+     "waktu": 1729827711,
+     "jenis": "kupas"
+    },
+    {
+     "dari": "T_18bc26264927e9adb4061eb96e7285346dcfbecf0834c7b497a110a458886b48",
+     "ke": "T_6563d93c343e8779ab8ffdb281e059b8bbdac96ce2d13014517a1c701f05e1e0",
+     "sat": 1108665700,
+     "txid": "6563d93c343e8779ab8ffdb281e059b8bbdac96ce2d13014517a1c701f05e1e0",
+     "waktu": 1729827711,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_6563d93c343e8779ab8ffdb281e059b8bbdac96ce2d13014517a1c701f05e1e0",
+     "ke": "1LNY4DA9jqy2etFmy3KujnLj4BsuyhfZsA",
+     "sat": 274935000,
+     "txid": "6563d93c343e8779ab8ffdb281e059b8bbdac96ce2d13014517a1c701f05e1e0",
+     "waktu": 1729827711,
+     "jenis": "kupas"
+    },
+    {
+     "dari": "T_6563d93c343e8779ab8ffdb281e059b8bbdac96ce2d13014517a1c701f05e1e0",
+     "ke": "T_e00862fe85d90ac24800160d3b139d1e841ea398fff912825b14a8acbc3173d7",
+     "sat": 833719000,
+     "txid": "e00862fe85d90ac24800160d3b139d1e841ea398fff912825b14a8acbc3173d7",
+     "waktu": 1729827711,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_e00862fe85d90ac24800160d3b139d1e841ea398fff912825b14a8acbc3173d7",
+     "ke": "bc1pcmfllg5ldcdpyzcesarx4vgdwulvjc9gqqktfn74y7e8aelzcmdqtqfx88",
+     "sat": 66244400,
+     "txid": "e00862fe85d90ac24800160d3b139d1e841ea398fff912825b14a8acbc3173d7",
+     "waktu": 1729827711,
+     "jenis": "kupas"
+    },
+    {
+     "dari": "T_e00862fe85d90ac24800160d3b139d1e841ea398fff912825b14a8acbc3173d7",
+     "ke": "T_36cdd279e0535e2b00548635b3f1db7f692b70c8a62c6c706e842ce24b5107a7",
+     "sat": 767462200,
+     "txid": "36cdd279e0535e2b00548635b3f1db7f692b70c8a62c6c706e842ce24b5107a7",
+     "waktu": 1729828868,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_36cdd279e0535e2b00548635b3f1db7f692b70c8a62c6c706e842ce24b5107a7",
+     "ke": "12WSHw4v7Vgzdt8aR3fzu6Gr3pfxCbXoc9",
+     "sat": 306020000,
+     "txid": "36cdd279e0535e2b00548635b3f1db7f692b70c8a62c6c706e842ce24b5107a7",
+     "waktu": 1729828868,
+     "jenis": "kupas"
+    },
+    {
+     "dari": "T_36cdd279e0535e2b00548635b3f1db7f692b70c8a62c6c706e842ce24b5107a7",
+     "ke": "T_fd92792c80abd9709ac2263c5057643c074cf05e29efaa8bd7d164c9f0f80910",
+     "sat": 461429600,
+     "txid": "fd92792c80abd9709ac2263c5057643c074cf05e29efaa8bd7d164c9f0f80910",
+     "waktu": 1729828868,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_fd92792c80abd9709ac2263c5057643c074cf05e29efaa8bd7d164c9f0f80910",
+     "ke": "1BTUCcBzqr6ncF1vbwURSQ4f56sRHLiezg",
+     "sat": 290298000,
+     "txid": "fd92792c80abd9709ac2263c5057643c074cf05e29efaa8bd7d164c9f0f80910",
+     "waktu": 1729828868,
+     "jenis": "kupas"
+    },
+    {
+     "dari": "T_fd92792c80abd9709ac2263c5057643c074cf05e29efaa8bd7d164c9f0f80910",
+     "ke": "T_9c01ceb248da52d3e4e3855290b551f8886ae1ed11ad5aed6e33e20e078356f8",
+     "sat": 171119000,
+     "txid": "9c01ceb248da52d3e4e3855290b551f8886ae1ed11ad5aed6e33e20e078356f8",
+     "waktu": 1729829501,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_9c01ceb248da52d3e4e3855290b551f8886ae1ed11ad5aed6e33e20e078356f8",
+     "ke": "bc1qgup2rnhscpcvwv4n237aj888qtdvwehpm2ummy",
+     "sat": 77232400,
+     "txid": "9c01ceb248da52d3e4e3855290b551f8886ae1ed11ad5aed6e33e20e078356f8",
+     "waktu": 1729829501,
+     "jenis": "kupas"
+    },
+    {
+     "dari": "T_9c01ceb248da52d3e4e3855290b551f8886ae1ed11ad5aed6e33e20e078356f8",
+     "ke": "T_4f90b593f6010b307980a3c9b28eb215037eba6c51969f3f40d2cc83602a79fc",
+     "sat": 93879100,
+     "txid": "4f90b593f6010b307980a3c9b28eb215037eba6c51969f3f40d2cc83602a79fc",
+     "waktu": 1729830413,
+     "jenis": "sisa"
+    },
+    {
+     "dari": "T_4f90b593f6010b307980a3c9b28eb215037eba6c51969f3f40d2cc83602a79fc",
+     "ke": "bc1qgup2rnhscpcvwv4n237aj888qtdvwehpm2ummy",
+     "sat": 93872200,
+     "txid": "4f90b593f6010b307980a3c9b28eb215037eba6c51969f3f40d2cc83602a79fc",
+     "waktu": 1729830413,
+     "jenis": "kupas"
+    }
+   ],
+   "kombo": [
+    {
+     "id": "G_1JUToCyR",
+     "nama": "Indodax, dompet panas (indikasi)",
+     "jenis": "bursa_dn",
+     "anggota": [
+      "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+      "bc1q2jczy2fcl3hu3x6kjquylxwep3kg78z6mcxq0u",
+      "bc1q9mrsadlvcv3rkr8cvu0yy2tv7rn8y7nguwdj8a",
+      "bc1qfdmhkkgftdc3xy3dcvsqqg2h0kp282gu5jh0uq",
+      "bc1qgenr2un2pksv7x3vvmy2qac59levw7huwdauw5",
+      "bc1qj9hatxpudnr2u76lt8ecrgppk6wuqc8q7xxg4d",
+      "bc1qmcv7np3hay60rt5ykl8sacg2j5hs9fvntgmcl7",
+      "bc1qmvsf9fxaf6n9rkgj9u7r5mfgcxwr7pj4rfgm57",
+      "bc1qne05hnu2e9pytusm3g93jutd9h43kguljwrrrz",
+      "bc1quf4e9c42l95f70kva9jzks53uuhwz7tsdshh5u",
+      "bc1qut434gs68kd77kelwlpsmz2gepedmztvm2eygm",
+      "bc1qw5jpqyqy2y6zctv0jtkcjkm07wpve8p5wzd5ek",
+      "bc1qyk4yrvuhy57gzmz82kxul5386h38xmhcs2w3kp"
+     ],
+     "heuristik": "alamat asal dan alamat kembaliannya",
+     "bukti": [
+      "1055164120544052421ee46147bf98593626b75704e6c1c35bf699dcaf50f92f",
+      "25e36f2e3d62c8467ff75b6b5e6a2800f10e29c7f0b93db01ceeb059ba893620",
+      "391fecdc99cf1087f57593f84a70afd40a5e3f9c4549127359a608d3946aaaad",
+      "4f4346b266309cdf14bf571efa8417b418d20e9ec0911b694006338379962707",
+      "5c3fea385155b550452992346f4ce4fb2f56a2103a89da86a83aca627b93fa3e",
+      "5edc4e511365c317ec863ab16fe04356e029c3ad014fd99d0df1010a68698179",
+      "5ee30b62818824b57defaefc410d4d3445a498c23acfd9545f715678bd920e78",
+      "7ee2e38538bb3699fb20bfca5bac1f0896761f731cc52c273b700790803a416a",
+      "ae764cb1b69fb2c021e384e202b7670d735657e6d5308db23b08487b1f36a00d",
+      "ca3a167a032ea5f8a544c8ac2b35b9305c84e22cc5aaf3f48ea8e10b85ac58ff",
+      "e54b7d549995311ad57d6c661167577a4f668471c803e93f71f1e72f7dd68b15",
+      "f29a78b51fdb5189b35c01fb785c8672b25f820c71b3aab3789da5be62cca39e"
+     ],
+     "keyakinan": "tinggi"
+    },
+    {
+     "id": "G_32jpMJyG",
+     "nama": "Pengirim 32jpMJ…K4bY",
+     "jenis": "tak_berlabel",
+     "anggota": [
+      "32jpMJyGhhE5jT5vGvBDxWuBeweRwGK4bY",
+      "bc1q8hewq205qzxfwful5xn58czepqhvme8rm0v9d7"
+     ],
+     "heuristik": "alamat asal dan alamat kembaliannya",
+     "bukti": [
+      "09a9b6562d6424787381709e00a6bad9acd9ffcfa4ac5b7e5165d015c7bd733f"
+     ],
+     "keyakinan": "sedang"
+    },
+    {
+     "id": "K_RANTAI",
+     "nama": "Rantai kupas, 16 transaksi",
+     "jenis": "rantai",
+     "anggota": [
+      "T_2531f706dd890b05829c7a17c83a9a3a9ed28e906a3d7e52170de67b67946233",
+      "T_300b0520cb26ebbae8e93c9b4551bf331a8e3c9c71fad7e0124097e286a6215e",
+      "T_20a36f139f4d0a203cbb55361b4880f9667a8ac07630971542e7e6a72bf82ef6",
+      "T_d20989932ca8c9947c821f1e8242fad3be770e0897038d63a98faae163be1eb9",
+      "T_7c3e29f72c87d21d5df571f07d979408651815864f7e8466727831f829541a27",
+      "T_88fd457b686eb941e8dd6c1950f16ad6004e9118ae6eb8d496f6ae0e2a9e002f",
+      "T_8e2f16008b8ecb9cfa12507df9fe53d465fe7e7f8f4aaba3492752717e975607",
+      "T_08bcb9a9ae7d4088574900d3de89a2cb58145506f80958a01857b43a0f878a1e",
+      "T_3722b4e3354b9c4edbb398df20a0932e7323b9a80a8118d72843b0e1c196b6a4",
+      "T_18bc26264927e9adb4061eb96e7285346dcfbecf0834c7b497a110a458886b48",
+      "T_6563d93c343e8779ab8ffdb281e059b8bbdac96ce2d13014517a1c701f05e1e0",
+      "T_e00862fe85d90ac24800160d3b139d1e841ea398fff912825b14a8acbc3173d7",
+      "T_36cdd279e0535e2b00548635b3f1db7f692b70c8a62c6c706e842ce24b5107a7",
+      "T_fd92792c80abd9709ac2263c5057643c074cf05e29efaa8bd7d164c9f0f80910",
+      "T_9c01ceb248da52d3e4e3855290b551f8886ae1ed11ad5aed6e33e20e078356f8",
+      "T_4f90b593f6010b307980a3c9b28eb215037eba6c51969f3f40d2cc83602a79fc"
+     ],
+     "heuristik": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "bukti": [
+      "2531f706dd890b05829c7a17c83a9a3a9ed28e906a3d7e52170de67b67946233",
+      "300b0520cb26ebbae8e93c9b4551bf331a8e3c9c71fad7e0124097e286a6215e",
+      "20a36f139f4d0a203cbb55361b4880f9667a8ac07630971542e7e6a72bf82ef6",
+      "d20989932ca8c9947c821f1e8242fad3be770e0897038d63a98faae163be1eb9",
+      "7c3e29f72c87d21d5df571f07d979408651815864f7e8466727831f829541a27",
+      "88fd457b686eb941e8dd6c1950f16ad6004e9118ae6eb8d496f6ae0e2a9e002f",
+      "8e2f16008b8ecb9cfa12507df9fe53d465fe7e7f8f4aaba3492752717e975607",
+      "08bcb9a9ae7d4088574900d3de89a2cb58145506f80958a01857b43a0f878a1e",
+      "3722b4e3354b9c4edbb398df20a0932e7323b9a80a8118d72843b0e1c196b6a4",
+      "18bc26264927e9adb4061eb96e7285346dcfbecf0834c7b497a110a458886b48",
+      "6563d93c343e8779ab8ffdb281e059b8bbdac96ce2d13014517a1c701f05e1e0",
+      "e00862fe85d90ac24800160d3b139d1e841ea398fff912825b14a8acbc3173d7",
+      "36cdd279e0535e2b00548635b3f1db7f692b70c8a62c6c706e842ce24b5107a7",
+      "fd92792c80abd9709ac2263c5057643c074cf05e29efaa8bd7d164c9f0f80910",
+      "9c01ceb248da52d3e4e3855290b551f8886ae1ed11ad5aed6e33e20e078356f8",
+      "4f90b593f6010b307980a3c9b28eb215037eba6c51969f3f40d2cc83602a79fc"
+     ],
+     "keyakinan": "tinggi"
+    }
+   ],
+   "transaksi": [
+    {
+     "txid": "09a9b6562d6424787381709e00a6bad9acd9ffcfa4ac5b7e5165d015c7bd733f",
+     "waktu": 1725999904,
+     "wib": "2024-09-11 03:25",
+     "masuk": [
+      [
+       "32jpMJyGhhE5jT5vGvBDxWuBeweRwGK4bY",
+       20821250
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1000000
+      ],
+      [
+       "bc1q8hewq205qzxfwful5xn58czepqhvme8rm0v9d7",
+       19820065
+      ]
+     ]
+    },
+    {
+     "txid": "5ee30b62818824b57defaefc410d4d3445a498c23acfd9545f715678bd920e78",
+     "waktu": 1725999904,
+     "wib": "2024-09-11 03:25",
+     "masuk": [
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       158440
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       99899200
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       101229
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ],
+      [
+       "bc1q2jczy2fcl3hu3x6kjquylxwep3kg78z6mcxq0u",
+       155165
+      ]
+     ]
+    },
+    {
+     "txid": "7ee2e38538bb3699fb20bfca5bac1f0896761f731cc52c273b700790803a416a",
+     "waktu": 1726000419,
+     "wib": "2024-09-11 03:33",
+     "masuk": [
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       292976790
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       32997560
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1quf4e9c42l95f70kva9jzks53uuhwz7tsdshh5u",
+       225971707
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ]
+     ]
+    },
+    {
+     "txid": "1055164120544052421ee46147bf98593626b75704e6c1c35bf699dcaf50f92f",
+     "waktu": 1726001109,
+     "wib": "2024-09-11 03:45",
+     "masuk": [
+      [
+       "bc1quf4e9c42l95f70kva9jzks53uuhwz7tsdshh5u",
+       225971707
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1qfdmhkkgftdc3xy3dcvsqqg2h0kp282gu5jh0uq",
+       125970644
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ]
+     ]
+    },
+    {
+     "txid": "5edc4e511365c317ec863ab16fe04356e029c3ad014fd99d0df1010a68698179",
+     "waktu": 1726001109,
+     "wib": "2024-09-11 03:45",
+     "masuk": [
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       25074223
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       1612328
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       891721
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       50989200
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       22153693
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1q9mrsadlvcv3rkr8cvu0yy2tv7rn8y7nguwdj8a",
+       715020
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ]
+     ]
+    },
+    {
+     "txid": "f29a78b51fdb5189b35c01fb785c8672b25f820c71b3aab3789da5be62cca39e",
+     "waktu": 1726001109,
+     "wib": "2024-09-11 03:45",
+     "masuk": [
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       1698863
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       99978635
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ],
+      [
+       "bc1qgenr2un2pksv7x3vvmy2qac59levw7huwdauw5",
+       1674711
+      ]
+     ]
+    },
+    {
+     "txid": "4f4346b266309cdf14bf571efa8417b418d20e9ec0911b694006338379962707",
+     "waktu": 1726001159,
+     "wib": "2024-09-11 03:45",
+     "masuk": [
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       100502107
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ],
+      [
+       "bc1qut434gs68kd77kelwlpsmz2gepedmztvm2eygm",
+       500439
+      ]
+     ]
+    },
+    {
+     "txid": "5c3fea385155b550452992346f4ce4fb2f56a2103a89da86a83aca627b93fa3e",
+     "waktu": 1726005747,
+     "wib": "2024-09-11 05:02",
+     "masuk": [
+      [
+       "bc1qfdmhkkgftdc3xy3dcvsqqg2h0kp282gu5jh0uq",
+       125970644
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ],
+      [
+       "bc1qne05hnu2e9pytusm3g93jutd9h43kguljwrrrz",
+       25969579
+      ]
+     ]
+    },
+    {
+     "txid": "391fecdc99cf1087f57593f84a70afd40a5e3f9c4549127359a608d3946aaaad",
+     "waktu": 1726005747,
+     "wib": "2024-09-11 05:02",
+     "masuk": [
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       159680244
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1qmvsf9fxaf6n9rkgj9u7r5mfgcxwr7pj4rfgm57",
+       59678576
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ]
+     ]
+    },
+    {
+     "txid": "e54b7d549995311ad57d6c661167577a4f668471c803e93f71f1e72f7dd68b15",
+     "waktu": 1726006317,
+     "wib": "2024-09-11 05:11",
+     "masuk": [
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       104520
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       28571830
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       211949120
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       889871830
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       25565
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1000000000
+      ],
+      [
+       "bc1qyk4yrvuhy57gzmz82kxul5386h38xmhcs2w3kp",
+       130516774
+      ]
+     ]
+    },
+    {
+     "txid": "ae764cb1b69fb2c021e384e202b7670d735657e6d5308db23b08487b1f36a00d",
+     "waktu": 1726006317,
+     "wib": "2024-09-11 05:11",
+     "masuk": [
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       205579530
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       31506702
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       501465849
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1qw5jpqyqy2y6zctv0jtkcjkm07wpve8p5wzd5ek",
+       438548209
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       300000000
+      ]
+     ]
+    },
+    {
+     "txid": "ca3a167a032ea5f8a544c8ac2b35b9305c84e22cc5aaf3f48ea8e10b85ac58ff",
+     "waktu": 1726006317,
+     "wib": "2024-09-11 05:11",
+     "masuk": [
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       197217340
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       198827702
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       300000000
+      ],
+      [
+       "bc1qmcv7np3hay60rt5ykl8sacg2j5hs9fvntgmcl7",
+       96042279
+      ]
+     ]
+    },
+    {
+     "txid": "25e36f2e3d62c8467ff75b6b5e6a2800f10e29c7f0b93db01ceeb059ba893620",
+     "waktu": 1726006317,
+     "wib": "2024-09-11 05:11",
+     "masuk": [
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       198989360
+      ],
+      [
+       "1JUToCyRL5UwgeucjnFAagKs4v1YqhjT1d",
+       29277418
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1qj9hatxpudnr2u76lt8ecrgppk6wuqc8q7xxg4d",
+       128264015
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ]
+     ]
+    },
+    {
+     "txid": "2531f706dd890b05829c7a17c83a9a3a9ed28e906a3d7e52170de67b67946233",
+     "waktu": 1729825849,
+     "wib": "2024-10-25 10:10",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1000000
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       300000000
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       300000000
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1000000000
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       100000000
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1qwmwrv2u4nvdrwxyyjr5h5prj0uurgxa7pq6asg",
+       108373700
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       2392573500
+      ]
+     ]
+    },
+    {
+     "txid": "300b0520cb26ebbae8e93c9b4551bf331a8e3c9c71fad7e0124097e286a6215e",
+     "waktu": 1729827711,
+     "wib": "2024-10-25 10:41",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       2392573500
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1paq4ncuyz9l76jmp6gw7q6s50gssyeelcd2anpjqq9xgayz8jmacq5n48rq",
+       244513500
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       2148048600
+      ]
+     ]
+    },
+    {
+     "txid": "20a36f139f4d0a203cbb55361b4880f9667a8ac07630971542e7e6a72bf82ef6",
+     "waktu": 1729827711,
+     "wib": "2024-10-25 10:41",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       2148048600
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1qn2znh3zmv53glt6stgps8s34yyc576lvnj8y64",
+       55532600
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       2092505500
+      ]
+     ]
+    },
+    {
+     "txid": "d20989932ca8c9947c821f1e8242fad3be770e0897038d63a98faae163be1eb9",
+     "waktu": 1729827711,
+     "wib": "2024-10-25 10:41",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       2092505500
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1qn2znh3zmv53glt6stgps8s34yyc576lvnj8y64",
+       178029500
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1914467800
+      ]
+     ]
+    },
+    {
+     "txid": "7c3e29f72c87d21d5df571f07d979408651815864f7e8466727831f829541a27",
+     "waktu": 1729827711,
+     "wib": "2024-10-25 10:41",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1914467800
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1q4qyqp87d7h3gc08d2vdtd5ysumamtm6kdmja7g",
+       129782800
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1784674700
+      ]
+     ]
+    },
+    {
+     "txid": "88fd457b686eb941e8dd6c1950f16ad6004e9118ae6eb8d496f6ae0e2a9e002f",
+     "waktu": 1729827711,
+     "wib": "2024-10-25 10:41",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1784674700
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1qgup2rnhscpcvwv4n237aj888qtdvwehpm2ummy",
+       77171700
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1707492600
+      ]
+     ]
+    },
+    {
+     "txid": "8e2f16008b8ecb9cfa12507df9fe53d465fe7e7f8f4aaba3492752717e975607",
+     "waktu": 1729827711,
+     "wib": "2024-10-25 10:41",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1707492600
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1qm57z6ufuvyv9gkvmayg8ex03qxm4t0duryt7xj",
+       100658300
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1606825200
+      ]
+     ]
+    },
+    {
+     "txid": "08bcb9a9ae7d4088574900d3de89a2cb58145506f80958a01857b43a0f878a1e",
+     "waktu": 1729827711,
+     "wib": "2024-10-25 10:41",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1606825200
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1qn2znh3zmv53glt6stgps8s34yyc576lvnj8y64",
+       187007700
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1419806600
+      ]
+     ]
+    },
+    {
+     "txid": "3722b4e3354b9c4edbb398df20a0932e7323b9a80a8118d72843b0e1c196b6a4",
+     "waktu": 1729827711,
+     "wib": "2024-10-25 10:41",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1419806600
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1qgup2rnhscpcvwv4n237aj888qtdvwehpm2ummy",
+       77043800
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1342750100
+      ]
+     ]
+    },
+    {
+     "txid": "18bc26264927e9adb4061eb96e7285346dcfbecf0834c7b497a110a458886b48",
+     "waktu": 1729827711,
+     "wib": "2024-10-25 10:41",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1342750100
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1qn2znh3zmv53glt6stgps8s34yyc576lvnj8y64",
+       234072900
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1108665700
+      ]
+     ]
+    },
+    {
+     "txid": "6563d93c343e8779ab8ffdb281e059b8bbdac96ce2d13014517a1c701f05e1e0",
+     "waktu": 1729827711,
+     "wib": "2024-10-25 10:41",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       1108665700
+      ]
+     ],
+     "keluar": [
+      [
+       "1LNY4DA9jqy2etFmy3KujnLj4BsuyhfZsA",
+       274935000
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       833719000
+      ]
+     ]
+    },
+    {
+     "txid": "e00862fe85d90ac24800160d3b139d1e841ea398fff912825b14a8acbc3173d7",
+     "waktu": 1729827711,
+     "wib": "2024-10-25 10:41",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       833719000
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1pcmfllg5ldcdpyzcesarx4vgdwulvjc9gqqktfn74y7e8aelzcmdqtqfx88",
+       66244400
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       767462200
+      ]
+     ]
+    },
+    {
+     "txid": "36cdd279e0535e2b00548635b3f1db7f692b70c8a62c6c706e842ce24b5107a7",
+     "waktu": 1729828868,
+     "wib": "2024-10-25 11:01",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       767462200
+      ]
+     ],
+     "keluar": [
+      [
+       "12WSHw4v7Vgzdt8aR3fzu6Gr3pfxCbXoc9",
+       306020000
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       461429600
+      ]
+     ]
+    },
+    {
+     "txid": "fd92792c80abd9709ac2263c5057643c074cf05e29efaa8bd7d164c9f0f80910",
+     "waktu": 1729828868,
+     "wib": "2024-10-25 11:01",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       461429600
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       171119000
+      ],
+      [
+       "1BTUCcBzqr6ncF1vbwURSQ4f56sRHLiezg",
+       290298000
+      ]
+     ]
+    },
+    {
+     "txid": "9c01ceb248da52d3e4e3855290b551f8886ae1ed11ad5aed6e33e20e078356f8",
+     "waktu": 1729829501,
+     "wib": "2024-10-25 11:11",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       171119000
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1qgup2rnhscpcvwv4n237aj888qtdvwehpm2ummy",
+       77232400
+      ],
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       93879100
+      ]
+     ]
+    },
+    {
+     "txid": "4f90b593f6010b307980a3c9b28eb215037eba6c51969f3f40d2cc83602a79fc",
+     "waktu": 1729830413,
+     "wib": "2024-10-25 11:26",
+     "masuk": [
+      [
+       "bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf",
+       93879100
+      ]
+     ],
+     "keluar": [
+      [
+       "bc1qgup2rnhscpcvwv4n237aj888qtdvwehpm2ummy",
+       93872200
+      ]
+     ]
+    }
+   ],
+   "penerima": [
+    {
+     "alamat": "bc1qn2znh3zmv53glt6stgps8s34yyc576lvnj8y64",
+     "nilai": 654642700,
+     "kali": 4,
+     "bukti": [
+      "20a36f139f4d0a203cbb55361b4880f9667a8ac07630971542e7e6a72bf82ef6",
+      "d20989932ca8c9947c821f1e8242fad3be770e0897038d63a98faae163be1eb9",
+      "08bcb9a9ae7d4088574900d3de89a2cb58145506f80958a01857b43a0f878a1e",
+      "18bc26264927e9adb4061eb96e7285346dcfbecf0834c7b497a110a458886b48"
+     ],
+     "heuristik": "penerima berulang dari rantai yang sama",
+     "keyakinan": "sedang",
+     "indikasi": "alamat deposit layanan (satu akun)"
+    },
+    {
+     "alamat": "bc1qgup2rnhscpcvwv4n237aj888qtdvwehpm2ummy",
+     "nilai": 325320100,
+     "kali": 4,
+     "bukti": [
+      "88fd457b686eb941e8dd6c1950f16ad6004e9118ae6eb8d496f6ae0e2a9e002f",
+      "3722b4e3354b9c4edbb398df20a0932e7323b9a80a8118d72843b0e1c196b6a4",
+      "9c01ceb248da52d3e4e3855290b551f8886ae1ed11ad5aed6e33e20e078356f8",
+      "4f90b593f6010b307980a3c9b28eb215037eba6c51969f3f40d2cc83602a79fc"
+     ],
+     "heuristik": "penerima berulang dari rantai yang sama",
+     "keyakinan": "sedang",
+     "indikasi": "alamat deposit layanan (satu akun)"
+    },
+    {
+     "alamat": "12WSHw4v7Vgzdt8aR3fzu6Gr3pfxCbXoc9",
+     "nilai": 306020000,
+     "kali": 1,
+     "bukti": [
+      "36cdd279e0535e2b00548635b3f1db7f692b70c8a62c6c706e842ce24b5107a7"
+     ],
+     "heuristik": "penerima tunggal",
+     "keyakinan": "rendah",
+     "indikasi": "belum diketahui"
+    },
+    {
+     "alamat": "1BTUCcBzqr6ncF1vbwURSQ4f56sRHLiezg",
+     "nilai": 290298000,
+     "kali": 1,
+     "bukti": [
+      "fd92792c80abd9709ac2263c5057643c074cf05e29efaa8bd7d164c9f0f80910"
+     ],
+     "heuristik": "penerima tunggal",
+     "keyakinan": "rendah",
+     "indikasi": "belum diketahui"
+    },
+    {
+     "alamat": "1LNY4DA9jqy2etFmy3KujnLj4BsuyhfZsA",
+     "nilai": 274935000,
+     "kali": 1,
+     "bukti": [
+      "6563d93c343e8779ab8ffdb281e059b8bbdac96ce2d13014517a1c701f05e1e0"
+     ],
+     "heuristik": "penerima tunggal",
+     "keyakinan": "rendah",
+     "indikasi": "belum diketahui"
+    },
+    {
+     "alamat": "bc1paq4ncuyz9l76jmp6gw7q6s50gssyeelcd2anpjqq9xgayz8jmacq5n48rq",
+     "nilai": 244513500,
+     "kali": 1,
+     "bukti": [
+      "300b0520cb26ebbae8e93c9b4551bf331a8e3c9c71fad7e0124097e286a6215e"
+     ],
+     "heuristik": "penerima tunggal",
+     "keyakinan": "rendah",
+     "indikasi": "belum diketahui"
+    },
+    {
+     "alamat": "bc1q4qyqp87d7h3gc08d2vdtd5ysumamtm6kdmja7g",
+     "nilai": 129782800,
+     "kali": 1,
+     "bukti": [
+      "7c3e29f72c87d21d5df571f07d979408651815864f7e8466727831f829541a27"
+     ],
+     "heuristik": "penerima tunggal",
+     "keyakinan": "rendah",
+     "indikasi": "belum diketahui"
+    },
+    {
+     "alamat": "bc1qwmwrv2u4nvdrwxyyjr5h5prj0uurgxa7pq6asg",
+     "nilai": 108373700,
+     "kali": 1,
+     "bukti": [
+      "2531f706dd890b05829c7a17c83a9a3a9ed28e906a3d7e52170de67b67946233"
+     ],
+     "heuristik": "penerima tunggal",
+     "keyakinan": "rendah",
+     "indikasi": "belum diketahui"
+    },
+    {
+     "alamat": "bc1qm57z6ufuvyv9gkvmayg8ex03qxm4t0duryt7xj",
+     "nilai": 100658300,
+     "kali": 1,
+     "bukti": [
+      "8e2f16008b8ecb9cfa12507df9fe53d465fe7e7f8f4aaba3492752717e975607"
+     ],
+     "heuristik": "penerima tunggal",
+     "keyakinan": "rendah",
+     "indikasi": "belum diketahui"
+    },
+    {
+     "alamat": "bc1pcmfllg5ldcdpyzcesarx4vgdwulvjc9gqqktfn74y7e8aelzcmdqtqfx88",
+     "nilai": 66244400,
+     "kali": 1,
+     "bukti": [
+      "e00862fe85d90ac24800160d3b139d1e841ea398fff912825b14a8acbc3173d7"
+     ],
+     "heuristik": "penerima tunggal",
+     "keyakinan": "rendah",
+     "indikasi": "belum diketahui"
+    }
+   ],
+   "temuan": [
+    {
+     "kode": "T1",
+     "judul": "Dana keluar dari dompet panas Indodax",
+     "isi": "25,00 BTC dalam 12 transaksi bernilai bulat (1, 3, dan 10 BTC) pada 11 September 2024 pukul 03.25 sampai 05.11 WIB. Nilainya sekitar Rp 22,31 miliar.",
+     "heuristik": "label publik dan pola penarikan bernilai bulat",
+     "keyakinan": "sedang",
+     "bukti": [
+      "1055164120544052421ee46147bf98593626b75704e6c1c35bf699dcaf50f92f",
+      "25e36f2e3d62c8467ff75b6b5e6a2800f10e29c7f0b93db01ceeb059ba893620",
+      "391fecdc99cf1087f57593f84a70afd40a5e3f9c4549127359a608d3946aaaad",
+      "4f4346b266309cdf14bf571efa8417b418d20e9ec0911b694006338379962707",
+      "5c3fea385155b550452992346f4ce4fb2f56a2103a89da86a83aca627b93fa3e",
+      "5edc4e511365c317ec863ab16fe04356e029c3ad014fd99d0df1010a68698179",
+      "5ee30b62818824b57defaefc410d4d3445a498c23acfd9545f715678bd920e78",
+      "7ee2e38538bb3699fb20bfca5bac1f0896761f731cc52c273b700790803a416a",
+      "ae764cb1b69fb2c021e384e202b7670d735657e6d5308db23b08487b1f36a00d",
+      "ca3a167a032ea5f8a544c8ac2b35b9305c84e22cc5aaf3f48ea8e10b85ac58ff",
+      "e54b7d549995311ad57d6c661167577a4f668471c803e93f71f1e72f7dd68b15",
+      "f29a78b51fdb5189b35c01fb785c8672b25f820c71b3aab3789da5be62cca39e"
+     ]
+    },
+    {
+     "kode": "T2",
+     "judul": "13 alamat dikenali sebagai satu pengirim",
+     "isi": "Alamat kembalian dari penarikan dipakai lagi untuk penarikan berikutnya ke alamat yang sama. Ini memperluas daftar alamat dompet Indodax yang diketahui.",
+     "heuristik": "kembalian bernilai tidak bulat, dibelanjakan lagi",
+     "keyakinan": "tinggi",
+     "bukti": [
+      "1055164120544052421ee46147bf98593626b75704e6c1c35bf699dcaf50f92f",
+      "25e36f2e3d62c8467ff75b6b5e6a2800f10e29c7f0b93db01ceeb059ba893620",
+      "391fecdc99cf1087f57593f84a70afd40a5e3f9c4549127359a608d3946aaaad",
+      "4f4346b266309cdf14bf571efa8417b418d20e9ec0911b694006338379962707",
+      "5c3fea385155b550452992346f4ce4fb2f56a2103a89da86a83aca627b93fa3e",
+      "5edc4e511365c317ec863ab16fe04356e029c3ad014fd99d0df1010a68698179",
+      "5ee30b62818824b57defaefc410d4d3445a498c23acfd9545f715678bd920e78",
+      "7ee2e38538bb3699fb20bfca5bac1f0896761f731cc52c273b700790803a416a",
+      "ae764cb1b69fb2c021e384e202b7670d735657e6d5308db23b08487b1f36a00d",
+      "ca3a167a032ea5f8a544c8ac2b35b9305c84e22cc5aaf3f48ea8e10b85ac58ff",
+      "e54b7d549995311ad57d6c661167577a4f668471c803e93f71f1e72f7dd68b15",
+      "f29a78b51fdb5189b35c01fb785c8672b25f820c71b3aab3789da5be62cca39e"
+     ]
+    },
+    {
+     "kode": "T3",
+     "judul": "Dana diam 44 hari, lalu dipecah dalam 76 menit",
+     "isi": "25 Oktober 2024: 16 transaksi berantai menyebar 25,008 BTC ke 10 alamat. Biaya jaringan total 211.500 satoshi.",
+     "heuristik": "rantai kupas: sisa tiap transaksi menjadi masukan transaksi berikutnya",
+     "keyakinan": "tinggi",
+     "bukti": [
+      "2531f706dd890b05829c7a17c83a9a3a9ed28e906a3d7e52170de67b67946233",
+      "300b0520cb26ebbae8e93c9b4551bf331a8e3c9c71fad7e0124097e286a6215e",
+      "20a36f139f4d0a203cbb55361b4880f9667a8ac07630971542e7e6a72bf82ef6",
+      "d20989932ca8c9947c821f1e8242fad3be770e0897038d63a98faae163be1eb9",
+      "7c3e29f72c87d21d5df571f07d979408651815864f7e8466727831f829541a27",
+      "88fd457b686eb941e8dd6c1950f16ad6004e9118ae6eb8d496f6ae0e2a9e002f",
+      "8e2f16008b8ecb9cfa12507df9fe53d465fe7e7f8f4aaba3492752717e975607",
+      "08bcb9a9ae7d4088574900d3de89a2cb58145506f80958a01857b43a0f878a1e",
+      "3722b4e3354b9c4edbb398df20a0932e7323b9a80a8118d72843b0e1c196b6a4",
+      "18bc26264927e9adb4061eb96e7285346dcfbecf0834c7b497a110a458886b48",
+      "6563d93c343e8779ab8ffdb281e059b8bbdac96ce2d13014517a1c701f05e1e0",
+      "e00862fe85d90ac24800160d3b139d1e841ea398fff912825b14a8acbc3173d7",
+      "36cdd279e0535e2b00548635b3f1db7f692b70c8a62c6c706e842ce24b5107a7",
+      "fd92792c80abd9709ac2263c5057643c074cf05e29efaa8bd7d164c9f0f80910",
+      "9c01ceb248da52d3e4e3855290b551f8886ae1ed11ad5aed6e33e20e078356f8",
+      "4f90b593f6010b307980a3c9b28eb215037eba6c51969f3f40d2cc83602a79fc"
+     ]
+    },
+    {
+     "kode": "T4",
+     "judul": "2 alamat menerima berulang kali",
+     "isi": "bc1qn2…8y64 menerima 4 kali, 6,55 BTC; bc1qgu…ummy menerima 4 kali, 3,25 BTC. Pola ini khas alamat deposit milik satu akun di sebuah layanan; pemilik akunnya dapat diminta ke layanan itu.",
+     "heuristik": "penerima berulang dari rantai yang sama",
+     "keyakinan": "sedang",
+     "bukti": [
+      "20a36f139f4d0a203cbb55361b4880f9667a8ac07630971542e7e6a72bf82ef6",
+      "d20989932ca8c9947c821f1e8242fad3be770e0897038d63a98faae163be1eb9",
+      "08bcb9a9ae7d4088574900d3de89a2cb58145506f80958a01857b43a0f878a1e",
+      "18bc26264927e9adb4061eb96e7285346dcfbecf0834c7b497a110a458886b48",
+      "88fd457b686eb941e8dd6c1950f16ad6004e9118ae6eb8d496f6ae0e2a9e002f",
+      "3722b4e3354b9c4edbb398df20a0932e7323b9a80a8118d72843b0e1c196b6a4",
+      "9c01ceb248da52d3e4e3855290b551f8886ae1ed11ad5aed6e33e20e078356f8",
+      "4f90b593f6010b307980a3c9b28eb215037eba6c51969f3f40d2cc83602a79fc"
+     ]
+    }
+   ],
+   "ringkasan": {
+    "btc_masuk": 25.01,
+    "btc_kupas": 25.007885,
+    "rp_masuk": 22315549175.61,
+    "rp_keluar": 26596440672.48392,
+    "jumlah_tx": 29,
+    "jumlah_penerima": 10,
+    "alamat_indodax": 13,
+    "mulai": "2024-09-11 03:25",
+    "selesai": "2024-10-25 11:26",
+    "harga": [
+     {
+      "waktu": 1725999900,
+      "harga": 57763,
+      "sumber": "https://coins.llama.fi/prices/historical/1725999904/coingecko:bitcoin"
+     },
+     {
+      "waktu": 1729827723,
+      "harga": 68048,
+      "sumber": "https://coins.llama.fi/prices/historical/1729827711/coingecko:bitcoin"
+     }
+    ],
+    "kurs": [
+     {
+      "tanggal": "2024-09-10",
+      "kurs": 15447,
+      "jenis": "JISDOR",
+      "sumber": "https://investortrust.id/macro/40377/kurs-rupiah-ditutup-tergelincir-ke-rp-15447usd-selasa"
+     },
+     {
+      "tanggal": "2024-10-25",
+      "kurs": 15629,
+      "jenis": "JISDOR",
+      "sumber": "https://investasi.kontan.co.id/news/rupiah-jisdor-melemah-023-ke-rp-15629-per-dolar-as-pada-jumat-2510"
+     }
+    ]
+   },
+   "sumber": "https://mempool.space/api/address/bc1q5uqpn0ha5llrvhcvkq3nfalp8fj7qe3rydcvmf/txs",
+   "catatan": "Transaksi Bitcoin alamat penampung peretasan Indodax (10 September 2024). Disalin dari mempool.space API /api/address/{alamat}/txs pada 1 Desember 2026. Skrip mesin/ambil.py dapat mengambil ulang langsung dari sumbernya."
+  }
+ ],
+ "pasar": {
+  "transaksi_ojk": [
+   {
+    "bulan": "2025-09",
+    "nilai": 38.61,
+    "sumber": "https://www.jawapos.com/kripto/2511070428/ojk-catat-nilai-transaksi-aset-kripto-tembus-rp-40956-triliun-hingga-oktober-2025"
+   },
+   {
+    "bulan": "2025-10",
+    "nilai": 49.28,
+    "sumber": "https://www.jawapos.com/kripto/2511070428/ojk-catat-nilai-transaksi-aset-kripto-tembus-rp-40956-triliun-hingga-oktober-2025"
+   },
+   {
+    "bulan": "2025-11",
+    "nilai": 37.2,
+    "sumber": "https://www.metrotvnews.com/read/NLMC83Mp-nilai-transaksi-kripto-di-indonesia-turun-2453-cuma-rp3720-triliun-per-november"
+   },
+   {
+    "bulan": "2026-04",
+    "nilai": 22.98,
+    "sumber": "https://investortrust.id/market/105498/jumlah-konsumen-kripto-capai-21-7-juta-hingga-luno-resmi-terdaftar-berikut-daftar-26-pakd-terbaru"
+   },
+   {
+    "bulan": "2026-06",
+    "nilai": 28.58,
+    "sumber": "https://finance.detik.com/fintech/d-8604314/industri-kripto-ri-terus-melonjak-transaksinya-rp-28-t-per-juni-2026"
+   },
+   {
+    "bulan": "2026-07",
+    "nilai": 20.52,
+    "sumber": "https://finance.detik.com/fintech/d-8636301/transaksi-kripto-ri-tembus-rp-20-52-t"
+   },
+   {
+    "bulan": "2026-08",
+    "nilai": 23.16,
+    "sumber": "https://investasi.kontan.co.id/news/ojk-catat-transaksi-kripto-naik-1287-pada-agustus-2026"
+   },
+   {
+    "bulan": "2026-09",
+    "nilai": 30.56,
+    "sumber": "https://investasi.kontan.co.id/news/ojk-catat-transaksi-kripto-naik-3196-pada-september-2026"
+   }
+  ],
+  "pph22_kumulatif_djp": [
+   {
+    "posisi": "2026-02",
+    "nilai": 1.09,
+    "sumber": "https://news.ddtc.co.id/berita/nasional/1818375/terkumpul-rp4811-t-djp-sebut-kontribusi-pajak-digital-terus-tumbuh"
+   },
+   {
+    "posisi": "2026-05",
+    "nilai": 1.18,
+    "sumber": "https://www.metrotvnews.com/read/bVDCPAj6-hingga-mei-2026-djp-kantongi-rp681-triliun-dari-pajak-sektor-digital"
+   },
+   {
+    "posisi": "2026-06",
+    "nilai": 1.21,
+    "sumber": "https://ikpi.or.id/?p=33389"
+   },
+   {
+    "posisi": "2026-08",
+    "nilai": 1.27,
+    "sumber": "https://ikpi.or.id/articles/djp-kumpulkan-penerimaan-pajak-kripto-rp-215-triliun-hingga-agustus-2026"
+   },
+   {
+    "posisi": "2026-09",
+    "nilai": 1.3,
+    "sumber": "https://pajak.go.id/index.php/id/siaran-pers/pajak-ekonomi-digital-tembus-rp5875-triliun-hingga-september-2026"
+   }
+  ],
+  "selang": [
+   {
+    "dari": "2026-02",
+    "sampai": "2026-05",
+    "bulan": [
+     "2026-03",
+     "2026-04",
+     "2026-05"
+    ],
+    "kenaikan_pph22": 0.09,
+    "transaksi": null,
+    "semestinya": null,
+    "rasio": null
+   },
+   {
+    "dari": "2026-05",
+    "sampai": "2026-06",
+    "bulan": [
+     "2026-06"
+    ],
+    "kenaikan_pph22": 0.03,
+    "transaksi": 28.58,
+    "semestinya": 0.06,
+    "rasio": 0.5
+   },
+   {
+    "dari": "2026-06",
+    "sampai": "2026-08",
+    "bulan": [
+     "2026-07",
+     "2026-08"
+    ],
+    "kenaikan_pph22": 0.06,
+    "transaksi": 43.68,
+    "semestinya": 0.092,
+    "rasio": 0.65
+   },
+   {
+    "dari": "2026-08",
+    "sampai": "2026-09",
+    "bulan": [
+     "2026-09"
+    ],
+    "kenaikan_pph22": 0.03,
+    "transaksi": 30.56,
+    "semestinya": 0.064,
+    "rasio": 0.47
+   }
+  ],
+  "keterangan": "Nilai transaksi aset kripto bulanan (OJK) dan PPh Pasal 22 kripto kumulatif sejak 2022 (DJP). Triliun rupiah."
+ },
+ "aturan": [
+  {
+   "id": "pph22_dn_2025",
+   "jenis_pajak": "PPh Pasal 22 final",
+   "peristiwa": "jual_atau_tukar_lewat_pakd",
+   "tarif": 0.0021,
+   "dasar_pengenaan": "nilai_transaksi",
+   "berlaku_mulai": "2025-08-01",
+   "berlaku_sampai": null,
+   "dasar_hukum": "PMK 50/2025",
+   "status": "terverifikasi"
+  },
+  {
+   "id": "pph22_ln_2025",
+   "jenis_pajak": "PPh Pasal 22 final",
+   "peristiwa": "jual_atau_tukar_lewat_ppmse_luar_negeri",
+   "tarif": 0.01,
+   "dasar_pengenaan": "nilai_transaksi",
+   "catatan": "setor sendiri bila PPMSE belum ditunjuk sebagai pemungut",
+   "berlaku_mulai": "2025-08-01",
+   "berlaku_sampai": null,
+   "dasar_hukum": "PMK 50/2025",
+   "status": "terverifikasi"
+  },
+  {
+   "id": "pph22_terdaftar_2022",
+   "jenis_pajak": "PPh Pasal 22 final",
+   "peristiwa": "jual_lewat_pedagang_terdaftar",
+   "tarif": 0.001,
+   "dasar_pengenaan": "nilai_transaksi",
+   "berlaku_mulai": "2022-05-01",
+   "berlaku_sampai": "2025-07-31",
+   "dasar_hukum": "PMK 68/2022 jo. PMK 81/2024",
+   "status": "perlu_cek"
+  },
+  {
+   "id": "pph22_tidak_terdaftar_2022",
+   "jenis_pajak": "PPh Pasal 22 final",
+   "peristiwa": "jual_lewat_pedagang_tidak_terdaftar",
+   "tarif": 0.002,
+   "dasar_pengenaan": "nilai_transaksi",
+   "berlaku_mulai": "2022-05-01",
+   "berlaku_sampai": "2025-07-31",
+   "dasar_hukum": "PMK 68/2022 jo. PMK 81/2024",
+   "status": "perlu_cek"
+  },
+  {
+   "id": "ppn_terdaftar_2022",
+   "jenis_pajak": "PPN besaran tertentu",
+   "peristiwa": "beli_lewat_pedagang_terdaftar",
+   "tarif": 0.0011,
+   "dasar_pengenaan": "nilai_transaksi",
+   "berlaku_mulai": "2022-05-01",
+   "berlaku_sampai": "2025-07-31",
+   "dasar_hukum": "PMK 68/2022 jo. PMK 81/2024",
+   "status": "perlu_cek"
+  },
+  {
+   "id": "ppn_tidak_terdaftar_2022",
+   "jenis_pajak": "PPN besaran tertentu",
+   "peristiwa": "beli_lewat_pedagang_tidak_terdaftar",
+   "tarif": 0.0022,
+   "dasar_pengenaan": "nilai_transaksi",
+   "berlaku_mulai": "2022-05-01",
+   "berlaku_sampai": "2025-07-31",
+   "dasar_hukum": "PMK 68/2022 jo. PMK 81/2024",
+   "status": "perlu_cek"
+  },
+  {
+   "id": "staking",
+   "jenis_pajak": "PPh tarif Pasal 17",
+   "peristiwa": "imbalan_staking",
+   "tarif": {
+    "rendah": 0,
+    "tengah": 0.25,
+    "tinggi": 0.3
+   },
+   "dasar_pengenaan": "nilai_pasar_saat_diterima",
+   "catatan": "tarif efektif bergantung penghasilan lain wajib pajak; ubah sesuai kasus",
+   "berlaku_mulai": "2022-05-01",
+   "berlaku_sampai": null,
+   "dasar_hukum": "ketentuan umum PPh",
+   "status": "perlu_cek"
+  },
+  {
+   "id": "airdrop",
+   "jenis_pajak": "PPh tarif Pasal 17",
+   "peristiwa": "airdrop",
+   "tarif": {
+    "rendah": 0,
+    "tengah": 0.25,
+    "tinggi": 0.3
+   },
+   "dasar_pengenaan": "nilai_pasar_saat_diterima",
+   "berlaku_mulai": "2022-05-01",
+   "berlaku_sampai": null,
+   "dasar_hukum": "ketentuan umum PPh",
+   "status": "perlu_cek"
+  },
+  {
+   "id": "mining",
+   "jenis_pajak": "PPh tarif Pasal 17",
+   "peristiwa": "imbalan_mining",
+   "tarif": {
+    "rendah": 0,
+    "tengah": 0.25,
+    "tinggi": 0.3
+   },
+   "dasar_pengenaan": "nilai_pasar_saat_diterima",
+   "berlaku_mulai": "2025-08-01",
+   "berlaku_sampai": null,
+   "dasar_hukum": "PMK 50/2025",
+   "status": "perlu_cek"
+  },
+  {
+   "id": "swap_dex",
+   "jenis_pajak": "PPh Pasal 22 final",
+   "peristiwa": "tukar_di_dex",
+   "tarif": {
+    "rendah": 0,
+    "tengah": 0.0021,
+    "tinggi": 0.01
+   },
+   "dasar_pengenaan": "nilai_transaksi",
+   "catatan": "perlakuan belum pasti; tidak ada penyelenggara yang memungut",
+   "berlaku_mulai": "2025-08-01",
+   "berlaku_sampai": null,
+   "dasar_hukum": "tafsir atas PMK 50/2025",
+   "status": "perlu_cek"
+  }
+ ]
+}

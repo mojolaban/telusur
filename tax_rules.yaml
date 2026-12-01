@@ -1,0 +1,119 @@
+# Aturan pajak aset kripto. Berkas ini adalah nilai bawaan untuk halaman
+# "Pengaturan pajak" di aplikasi. Semua baris dapat diubah, ditambah, atau
+# dinonaktifkan pengguna dari sana; perubahan tersimpan sebagai profil aturan.
+#
+# Satu aturan = jenis pajak + peristiwa + tarif + masa berlaku.
+# tarif: satu angka, atau tiga angka per skenario (rendah, tengah, tinggi).
+# status: terverifikasi = dicek ke sumber resmi; perlu_cek = belum dibaca dari naskah.
+versi: 0.2
+diperiksa_pada: 2026-12-01
+
+aturan:
+  - id: pph22_dn_2025
+    jenis_pajak: PPh Pasal 22 final
+    peristiwa: jual_atau_tukar_lewat_pakd
+    tarif: 0.0021
+    dasar_pengenaan: nilai_transaksi
+    berlaku_mulai: 2025-08-01
+    berlaku_sampai: null
+    dasar_hukum: PMK 50/2025
+    status: terverifikasi
+
+  - id: pph22_ln_2025
+    jenis_pajak: PPh Pasal 22 final
+    peristiwa: jual_atau_tukar_lewat_ppmse_luar_negeri
+    tarif: 0.01
+    dasar_pengenaan: nilai_transaksi
+    catatan: setor sendiri bila PPMSE belum ditunjuk sebagai pemungut
+    berlaku_mulai: 2025-08-01
+    berlaku_sampai: null
+    dasar_hukum: PMK 50/2025
+    status: terverifikasi
+
+  - id: pph22_terdaftar_2022
+    jenis_pajak: PPh Pasal 22 final
+    peristiwa: jual_lewat_pedagang_terdaftar
+    tarif: 0.001
+    dasar_pengenaan: nilai_transaksi
+    berlaku_mulai: 2022-05-01
+    berlaku_sampai: 2025-07-31
+    dasar_hukum: PMK 68/2022 jo. PMK 81/2024
+    status: perlu_cek
+
+  - id: pph22_tidak_terdaftar_2022
+    jenis_pajak: PPh Pasal 22 final
+    peristiwa: jual_lewat_pedagang_tidak_terdaftar
+    tarif: 0.002
+    dasar_pengenaan: nilai_transaksi
+    berlaku_mulai: 2022-05-01
+    berlaku_sampai: 2025-07-31
+    dasar_hukum: PMK 68/2022 jo. PMK 81/2024
+    status: perlu_cek
+
+  - id: ppn_terdaftar_2022
+    jenis_pajak: PPN besaran tertentu
+    peristiwa: beli_lewat_pedagang_terdaftar
+    tarif: 0.0011
+    dasar_pengenaan: nilai_transaksi
+    berlaku_mulai: 2022-05-01
+    berlaku_sampai: 2025-07-31
+    dasar_hukum: PMK 68/2022 jo. PMK 81/2024
+    status: perlu_cek
+
+  - id: ppn_tidak_terdaftar_2022
+    jenis_pajak: PPN besaran tertentu
+    peristiwa: beli_lewat_pedagang_tidak_terdaftar
+    tarif: 0.0022
+    dasar_pengenaan: nilai_transaksi
+    berlaku_mulai: 2022-05-01
+    berlaku_sampai: 2025-07-31
+    dasar_hukum: PMK 68/2022 jo. PMK 81/2024
+    status: perlu_cek
+
+  - id: staking
+    jenis_pajak: PPh tarif Pasal 17
+    peristiwa: imbalan_staking
+    tarif: {rendah: 0, tengah: 0.25, tinggi: 0.30}
+    dasar_pengenaan: nilai_pasar_saat_diterima
+    catatan: tarif efektif bergantung penghasilan lain wajib pajak; ubah sesuai kasus
+    berlaku_mulai: 2022-05-01
+    berlaku_sampai: null
+    dasar_hukum: ketentuan umum PPh
+    status: perlu_cek
+
+  - id: airdrop
+    jenis_pajak: PPh tarif Pasal 17
+    peristiwa: airdrop
+    tarif: {rendah: 0, tengah: 0.25, tinggi: 0.30}
+    dasar_pengenaan: nilai_pasar_saat_diterima
+    berlaku_mulai: 2022-05-01
+    berlaku_sampai: null
+    dasar_hukum: ketentuan umum PPh
+    status: perlu_cek
+
+  - id: mining
+    jenis_pajak: PPh tarif Pasal 17
+    peristiwa: imbalan_mining
+    tarif: {rendah: 0, tengah: 0.25, tinggi: 0.30}
+    dasar_pengenaan: nilai_pasar_saat_diterima
+    berlaku_mulai: 2025-08-01
+    berlaku_sampai: null
+    dasar_hukum: PMK 50/2025
+    status: perlu_cek
+
+  - id: swap_dex
+    jenis_pajak: PPh Pasal 22 final
+    peristiwa: tukar_di_dex
+    tarif: {rendah: 0, tengah: 0.0021, tinggi: 0.01}
+    dasar_pengenaan: nilai_transaksi
+    catatan: perlakuan belum pasti; tidak ada penyelenggara yang memungut
+    berlaku_mulai: 2025-08-01
+    berlaku_sampai: null
+    dasar_hukum: tafsir atas PMK 50/2025
+    status: perlu_cek
+
+pelaporan:
+  - id: carf
+    dasar_hukum: PMK 108/2025
+    catatan: PJAK melapor mulai 2027 atas data 2026; pertukaran pertama 2027
+    status: terverifikasi

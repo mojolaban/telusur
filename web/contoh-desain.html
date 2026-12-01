@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telusur: peta arus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..700;1,62..125,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --air:#E3EEF0; --air-2:#D3E4E8; --kontur:#A3C2CA; --kertas:#FBFCFA;
+  --tinta:#0B1F2A; --tinta-2:#43596A; --tinta-3:#6E8593;
+  --dalam:#0C2A3B; --darat:#F6ECC6; --darat-garis:#8A7A3B;
+  --magenta:#B4126E; --hijau:#1C7A5A; --jingga:#C2570C;
+  --garis:rgba(11,31,42,.14);
+  --keluar:cubic-bezier(.16,1,.3,1); --masuk:cubic-bezier(.7,0,.84,0);
+  --sans:"Archivo","Segoe UI",system-ui,sans-serif; --mono:"DM Mono",ui-monospace,Consolas,monospace;
+}
+[data-tema="malam"]{
+  --air:#071A24; --air-2:#0C2632; --kontur:#1F4758; --kertas:#0B222E;
+  --tinta:#DCEAEE; --tinta-2:#9DB6C0; --tinta-3:#6F8C98;
+  --dalam:#03111A; --darat:#34311C; --darat-garis:#C2B263;
+  --magenta:#F272B8; --hijau:#62D3A8; --jingga:#F4A75C; --garis:rgba(220,234,238,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font:400 14px/1.45 var(--sans);font-stretch:96%;color:var(--tinta);background:var(--air);font-variant-numeric:tabular-nums;transition:background .5s}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:12px}
+i.air{font-style:italic}
+
+/* palang atas */
+.palang{position:fixed;inset:0 0 auto 0;height:52px;background:var(--dalam);color:#DCEAEE;display:flex;align-items:center;gap:18px;padding:0 18px 0 0;z-index:30}
+.tanda{width:64px;height:52px;display:grid;place-items:center}
+.tanda svg{width:26px;height:26px}
+.nama{font-weight:650;font-stretch:118%;font-size:17px;letter-spacing:.02em}
+.cari{flex:1;max-width:420px;margin-left:auto;display:flex;align-items:center;gap:8px;background:rgba(220,234,238,.08);border-radius:3px;padding:6px 10px;color:#9DB6C0;font-size:13px}
+.cari kbd{margin-left:auto;font:11px var(--mono);border:1px solid rgba(220,234,238,.25);border-radius:3px;padding:1px 5px}
+.palang .tombol{font-size:13px;padding:6px 12px;border-radius:3px;border:1px solid rgba(220,234,238,.22);transition:background .15s}
+.palang .tombol:hover{background:rgba(220,234,238,.12)}
+
+/* tali duga: tiga kedalaman */
+.duga{position:fixed;left:0;top:52px;bottom:0;width:64px;background:var(--kertas);border-right:1px solid var(--garis);z-index:20}
+.duga::before{content:"";position:absolute;left:31px;top:8%;bottom:8%;width:2px;background:repeating-linear-gradient(var(--kontur) 0 1px,transparent 1px 9px)}
+.duga button{position:absolute;left:0;width:64px;transform:translateY(-50%);font-size:10.5px;font-stretch:84%;color:var(--tinta-3);text-align:center;padding-top:26px;transition:color .2s}
+.duga button::before{content:"";position:absolute;left:26px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--kertas);border:1.5px solid var(--kontur)}
+.duga button[aria-current="true"]{color:var(--tinta);font-weight:600}
+.pemberat{position:absolute;left:21px;width:22px;height:22px;margin-top:-5px;transform:translateY(-50%) rotate(45deg);border:2px solid var(--magenta);border-radius:3px;transition:top .7s var(--keluar);pointer-events:none}
+.pemberat::after{content:"";position:absolute;inset:5px;background:var(--magenta);border-radius:1px}
+
+/* panggung peta */
+.panggung{position:fixed;inset:52px 0 0 64px;overflow:hidden}
+#peta{width:100%;height:100%;transition:transform .8s var(--keluar),opacity .5s;transform-origin:50% 50%}
+#peta.ganti{opacity:0;transform:scale(.8)!important}
+#laut{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s var(--keluar),opacity .45s;transform-origin:27% 32%;opacity:0;transform:scale(5);pointer-events:none}
+[data-lapis="0"] #laut{opacity:1;transform:translate(17%,1%) scale(.86);pointer-events:auto;transform-origin:50% 50%}
+[data-lapis="0"] #peta{transform:translate(-10%,-14%) scale(.05);opacity:0;pointer-events:none}
+.segmen{fill:none;stroke:var(--kontur);stroke-dasharray:3 6}
+.nama-segmen{font:600 13px var(--sans);fill:var(--tinta);paint-order:stroke;stroke:var(--air);stroke-width:4px}
+.nilai-segmen{font:italic 12px var(--sans);fill:var(--tinta-2);paint-order:stroke;stroke:var(--air);stroke-width:4px}
+.wp{fill:var(--darat);stroke-width:1.5;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .7s var(--keluar)}
+[data-lapis="0"] .wp{transform:scale(1)}
+.wp.buka{cursor:pointer;stroke-width:3;stroke:var(--magenta)!important}
+.wp.buka:hover{fill:var(--magenta)}
+[data-lapis="1"] #peta{transform:translate(19%,1%) scale(.9)}
+[data-lapis="2"] #peta{transform:translate(-11%,-7%) scale(.93)}
+[data-lapis="3"] #peta{transform:translate(-22%,-33%) scale(.58);opacity:.9}
+.cincin{fill:none;stroke:var(--kontur);stroke-width:1}
+.cincin.tipis{stroke-dasharray:2 6;opacity:.6}
+.lompat{font:italic 11px var(--sans);fill:var(--tinta-3)}
+.dasar{fill:none;opacity:.26;stroke-linecap:round;transition:opacity .3s}
+.riak{fill:none;stroke-linecap:round;stroke-dasharray:1 15;animation:hanyut 1.6s linear infinite;transition:opacity .3s}
+.riak.balik{animation-direction:reverse}
+@keyframes hanyut{to{stroke-dashoffset:-16}}
+.duga-heur{stroke-dasharray:6 6}
+.t-ln{stroke:var(--jingga)} .t-dn{stroke:var(--hijau)} .t-prot{stroke:var(--tinta-2)} .t-risiko{stroke:var(--magenta)} .t-sendiri,.t-dompet{stroke:var(--dalam)}
+[data-tema="malam"] .t-sendiri,[data-tema="malam"] .t-dompet{stroke:var(--tinta-2)}
+.sisi.belum .dasar{opacity:.05}.sisi.belum .riak,.sisi.belum text{opacity:0}
+.sisi text{font:italic 500 12px var(--sans);fill:var(--tinta);paint-order:stroke;stroke:var(--air);stroke-width:4px;transition:opacity .3s}
+.pulau{cursor:pointer;transition:opacity .3s}
+.pulau .bentuk{fill:var(--darat);stroke:var(--darat-garis);stroke-width:1.5;transition:stroke-width .2s,transform .3s var(--keluar);transform-box:fill-box;transform-origin:center}
+.pulau:hover .bentuk{transform:scale(1.12)}
+.pulau.pilih .bentuk{stroke:var(--magenta);stroke-width:3}
+.pulau.t-risiko .bentuk{stroke:var(--magenta);fill:color-mix(in srgb,var(--magenta) 14%,var(--air))}
+.pulau.t-dn .bentuk{stroke:var(--hijau)} .pulau.t-ln .bentuk{stroke:var(--jingga)}
+.pulau.t-subjek .bentuk{fill:var(--dalam);stroke:var(--dalam)}
+[data-tema="malam"] .pulau.t-subjek .bentuk{fill:var(--tinta);stroke:var(--tinta)}
+.pulau text{font:600 12.5px var(--sans);fill:var(--tinta);paint-order:stroke;stroke:var(--air);stroke-width:4px;pointer-events:none}
+.pulau.belum{opacity:.18}
+.gema{fill:none;stroke:var(--magenta);stroke-width:1.5;animation:gema 2.6s var(--keluar) infinite}
+@keyframes gema{from{r:20;opacity:.7}to{r:58;opacity:0}}
+.redup .pulau:not(.sorot),.redup .sisi:not(.sorot){opacity:.15}
+
+/* lembar kertas di atas peta */
+.lembar{position:fixed;background:color-mix(in srgb,var(--kertas) 94%,transparent);backdrop-filter:blur(6px);border:1px solid var(--garis);border-radius:4px;z-index:10;transition:transform .7s var(--keluar),opacity .35s}
+h1{font-weight:650;font-stretch:112%;font-size:25px;line-height:1.15;margin:0;letter-spacing:-.005em}
+h1 span{display:block;color:var(--magenta)}
+h2{font-weight:600;font-size:13px;margin:0 0 8px;color:var(--tinta-2)}
+.kecil{font-size:12px;color:var(--tinta-3)}
+.ruj{font:500 10.5px var(--mono);color:var(--magenta);border-bottom:1px dotted var(--magenta);margin-left:6px}
+.ruj:hover{background:var(--magenta);color:var(--kertas)}
+
+.muka{left:84px;top:72px;bottom:20px;width:432px;padding:20px 24px;overflow:auto}
+.muka section{margin-top:16px!important;padding-top:14px!important}
+body:not([data-lapis="1"]) #muka{transform:translateX(-120%);opacity:0;pointer-events:none}
+body:not([data-lapis="0"]) #muka0{transform:translateY(-110%);opacity:0;pointer-events:none}
+.objek{font-size:12px;color:var(--tinta-2);background:var(--air);border-radius:3px;padding:6px 10px;margin:0 0 14px;display:flex;gap:8px;align-items:baseline}
+.objek b{color:var(--tinta)}
+.daftar5{list-style:none;margin:0;padding:0;font-size:13px}
+.daftar5 li{display:grid;grid-template-columns:74px 1fr auto;gap:8px;padding:6px 0;border-top:1px dashed var(--garis);align-items:baseline}
+.daftar5 li:first-child{border-top:0}
+.daftar5 button{font:500 12px var(--mono);color:var(--magenta);text-align:left;border-bottom:1px dotted var(--magenta);justify-self:start}
+.hitung{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:13px;margin:0}
+.hitung dd{text-align:right;font-style:italic}.hitung .jumlah{font-weight:650;font-style:normal;border-top:1px solid var(--tinta);padding-top:5px}
+.hitung dt.jumlah{color:var(--tinta)}
+/* pemilih objek analisis */
+.pilih-objek{position:relative}
+.pilih-objek>button{display:flex;gap:10px;align-items:baseline;padding:5px 12px;border:1px solid rgba(220,234,238,.22);border-radius:3px;font-size:13px;transition:background .15s}
+.pilih-objek>button:hover{background:rgba(220,234,238,.12)}
+.pilih-objek>button small{color:#9DB6C0;font-size:12px}
+.menu-objek{position:absolute;top:calc(100% + 8px);left:0;width:420px;background:var(--kertas);color:var(--tinta);border:1px solid var(--garis);border-radius:4px;padding:6px;box-shadow:0 18px 40px -18px rgba(3,17,26,.5);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:0 0;pointer-events:none;transition:opacity .2s,transform .3s var(--keluar)}
+.pilih-objek.buka .menu-objek{opacity:1;transform:none;pointer-events:auto}
+.menu-objek button{display:grid;grid-template-columns:104px 1fr;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:3px;font-size:13px}
+.menu-objek button:hover:not(:disabled){background:var(--air)}
+.menu-objek button b{font-weight:600}.menu-objek button span{color:var(--tinta-2);font-size:12.5px}
+.menu-objek button[aria-current="true"]{box-shadow:inset 3px 0 var(--magenta)}
+.menu-objek button:disabled{opacity:.45;cursor:default}
+.muka section{margin-top:22px;padding-top:18px;border-top:1px solid var(--garis)}
+.air-terjun{display:grid;gap:9px}
+.baris{display:grid;grid-template-columns:54px 1fr 78px;gap:10px;align-items:center;font-size:12.5px}
+.baris .jalur{height:16px;display:flex;background:var(--air-2);border-radius:2px;overflow:hidden}
+.baris .jalur b{height:100%;width:0;transition:width .9s var(--keluar)}
+.baris .jalur b:nth-child(1){background:var(--jingga)}.baris .jalur b:nth-child(2){background:var(--dalam)}.baris .jalur b:nth-child(3){background:repeating-linear-gradient(135deg,var(--tinta-3) 0 3px,transparent 3px 6px)}
+[data-tema="malam"] .baris .jalur b:nth-child(2){background:var(--tinta-2)}
+.baris output{text-align:right;font-weight:600}
+.kunci{display:flex;gap:14px;font-size:11.5px;color:var(--tinta-2);margin-top:8px}
+.kunci i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:1px}
+.temuan{margin:0;padding:0;list-style:none}
+.temuan li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-top:1px dashed var(--garis)}
+.temuan li:first-child{border-top:0;padding-top:0}
+.temuan p{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--tinta-2)}
+.temuan output{font-weight:600}
+.yakin{font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid currentColor;color:var(--hijau);white-space:nowrap}
+.yakin.s{color:var(--jingga)}.yakin.r{color:var(--magenta)}
+.selam{margin-top:20px;width:100%;padding:11px;background:var(--dalam);color:#DCEAEE;border-radius:3px;font-weight:600;transition:transform .15s,background .2s}
+.selam:hover{background:var(--magenta)}.selam:active{transform:scale(.98)}
+#pasang{width:100%;height:92px;display:block}
+
+/* pemeriksa (lapis 2) */
+.periksa{right:16px;top:72px;bottom:128px;width:372px;display:flex;flex-direction:column;transform:translateX(120%);opacity:0}
+[data-lapis="2"] .periksa{transform:none;opacity:1}
+.tab{display:flex;border-bottom:1px solid var(--garis);position:relative}
+.tab button{flex:1;padding:11px 0;font-size:13px;color:var(--tinta-3);transition:color .2s}
+.tab button[aria-selected="true"]{color:var(--tinta);font-weight:600}
+.tab i{position:absolute;bottom:-1px;left:0;width:33.33%;height:2px;background:var(--magenta);transition:transform .35s var(--keluar)}
+.isi-tab{padding:18px 20px;overflow:auto;flex:1}
+.isi-tab>div{animation:timbul .35s var(--keluar)}
+@keyframes timbul{from{opacity:0;transform:translateY(8px)}}
+dl{margin:0;display:grid;grid-template-columns:104px 1fr;gap:7px 10px;font-size:13px}
+dt{color:var(--tinta-3)}dd{margin:0}
+.ukur{display:grid;grid-template-columns:1fr 84px 26px;gap:8px;align-items:center;font-size:12.5px;padding:3px 0}
+.ukur span.b{height:5px;background:var(--air-2);border-radius:3px;overflow:hidden}
+.ukur span.b i{display:block;height:100%;background:var(--dalam);width:0;transition:width .8s var(--keluar)}
+[data-tema="malam"] .ukur span.b i{background:var(--tinta-2)}
+.alamat{list-style:none;margin:10px 0 0;padding:0;font-size:12.5px}
+.alamat li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;padding:6px 0;border-top:1px dashed var(--garis);align-items:center}
+.cip{font-size:11px;padding:1px 6px;background:var(--air-2);border-radius:2px;color:var(--tinta-2)}
+
+/* garis waktu (lapis 2) */
+.waktu{left:84px;right:404px;bottom:16px;height:96px;padding:10px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:end;transform:translateY(140%);opacity:0}
+[data-lapis="2"] .waktu{transform:none;opacity:1}
+.putar{width:34px;height:34px;border-radius:50%;background:var(--dalam);color:#DCEAEE;display:grid;place-items:center;grid-row:1/3;align-self:center}
+.putar:hover{background:var(--magenta)}
+.batang12{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;height:38px;align-items:end}
+.batang12 i{background:var(--kontur);border-radius:1px 1px 0 0;transition:background .25s,height .5s var(--keluar)}
+.batang12 i.lalu{background:var(--dalam)}[data-tema="malam"] .batang12 i.lalu{background:var(--tinta-2)}
+.batang12 i.kini{background:var(--magenta)}
+.waktu input[type=range]{width:100%;accent-color:var(--magenta);margin:0}
+.bulan{display:grid;grid-template-columns:repeat(12,1fr);font-size:10.5px;color:var(--tinta-3);text-align:center;grid-column:2}
+
+/* buku bukti (lapis 3) */
+.buku{left:84px;right:16px;bottom:0;top:32%;border-radius:6px 6px 0 0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);transform:translateY(105%)}
+[data-lapis="3"] .buku{transform:none}
+.buku>div{padding:16px 20px;overflow:auto;min-height:0}
+.buku>div+div{border-left:1px solid var(--garis)}
+.saring{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.saring button{font-size:12px;padding:3px 10px;border:1px solid var(--garis);border-radius:2px;color:var(--tinta-2);transition:all .15s}
+.saring button[aria-pressed="true"]{background:var(--tinta);color:var(--kertas);border-color:var(--tinta)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-stretch:88%}
+th{font-weight:500;color:var(--tinta-3);text-align:left;padding:6px 8px;border-bottom:1px solid var(--tinta);position:sticky;top:-16px;background:var(--kertas)}
+td{padding:6px 8px;border-bottom:1px solid var(--garis);white-space:nowrap}
+td.lebar{white-space:normal;min-width:120px}
+.kanan{text-align:right}
+tbody tr{cursor:pointer;transition:background .15s}
+tbody tr:hover{background:var(--air)}
+tbody tr.pilih{background:color-mix(in srgb,var(--magenta) 10%,transparent);box-shadow:inset 3px 0 var(--magenta)}
+tbody tr.ganjil td:first-child::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;background:var(--magenta);transform:rotate(45deg)}
+#sebar{width:100%;height:auto;display:block;margin:4px 0 2px}
+#sebar circle{fill:var(--tinta-3);opacity:.45;transition:r .2s,opacity .2s}
+#sebar circle.ganjil{fill:var(--magenta);opacity:1;cursor:pointer}
+#sebar circle.pilih{r:8;stroke:var(--kertas);stroke-width:2}
+.andil{display:grid;grid-template-columns:1fr 120px 40px;gap:8px;align-items:center;font-size:12.5px;padding:3px 0}
+.andil .p{height:10px;position:relative;background:linear-gradient(90deg,transparent 49.5%,var(--kontur) 49.5% 50.5%,transparent 50.5%)}
+.andil .p i{position:absolute;top:1px;height:8px;left:50%;width:0;background:var(--magenta);transition:width .6s var(--keluar),left .6s var(--keluar)}
+.andil .p i.neg{background:var(--tinta-3)}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--garis)}
+
+/* laci pengaturan */
+.tirai{position:fixed;inset:0;background:rgba(3,17,26,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.atur{position:fixed;top:0;right:0;bottom:0;width:min(940px,96vw);background:var(--kertas);z-index:41;transform:translateX(102%);transition:transform .55s var(--keluar);padding:22px 26px;overflow:auto;border-left:1px solid var(--garis)}
+.buka-atur .tirai{opacity:1;pointer-events:auto}.buka-atur .atur{transform:none}
+.atur header{display:flex;justify-content:space-between;align-items:start;margin-bottom:14px}
+.atur h1{font-size:21px}
+.atur input{background:var(--air);border:1px solid transparent;border-radius:2px;padding:3px 5px;width:100%;transition:border-color .15s}
+.atur input:hover,.atur input:focus{border-color:var(--kontur)}
+.atur input.pct{width:50px;text-align:right}
+.atur input[data-b=j]{min-width:150px}.atur input[data-b=p]{min-width:210px}.atur input[type=date]{width:128px}
+.atur td{white-space:normal;vertical-align:middle;padding:6px 6px}
+.atur tr.mati td{opacity:.4}
+.atur .tambah{margin-top:12px;padding:7px 14px;border:1px dashed var(--kontur);border-radius:3px;font-size:13px}
+.atur .tutup{font-size:13px;padding:6px 12px;border:1px solid var(--garis);border-radius:3px}
+.cek{color:var(--jingga);font-size:11px}
+.pasti{color:var(--hijau);font-size:11px}
+
+.cap{position:fixed;right:16px;bottom:6px;font-size:10.5px;color:var(--tinta-3);z-index:5;pointer-events:none}
+[data-lapis="2"] .cap,[data-lapis="3"] .cap{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body data-lapis="1">
+
+<header class="palang">
+  <div class="tanda"><svg viewBox="0 0 26 26" fill="none" stroke="#DCEAEE" stroke-width="1.6"><circle cx="13" cy="13" r="3" fill="#F272B8" stroke="none"/><circle cx="13" cy="13" r="7.5"/><path d="M13 1v4M25 13h-4M13 25v-4M1 13h4" stroke-linecap="round"/></svg></div>
+  <span class="nama">telusur</span>
+  <div class="pilih-objek" id="pilih-objek"><button id="b-objek" aria-haspopup="true"><small>Objek analisis</small><b id="nama-objek">Wajib pajak SIM-0042</b><svg width="9" height="6" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <div class="menu-objek" role="menu">
+      <button data-u="pop"><b>Populasi</b><span>51 wajib pajak sintetis, dikelompokkan per segmen</span></button>
+      <button data-u="wp" aria-current="true"><b>Wajib pajak</b><span>SIM-0042: gugus 7 alamat yang diduga satu pengendali</span></button>
+      <button data-u="pr"><b>Perantara</b><span>Bursa dalam negeri B: uji kewajaran pemungutan</span></button>
+      <button disabled><b>Aliran</b><span>Jalur dana dari A ke B. Belum ada di contoh ini</span></button>
+      <button disabled><b>Alamat</b><span>Satu alamat di satu blockchain. Belum ada di contoh ini</span></button>
+      <button disabled><b>Aset</b><span>Satu token atau kontrak. Belum ada di contoh ini</span></button>
+    </div></div>
+  <label class="cari"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="4.5"/><path d="M9.5 9.5 13 13"/></svg>Cari alamat, hash, atau entitas<kbd>Ctrl K</kbd></label>
+  <button class="tombol" id="b-atur">Pengaturan pajak</button>
+  <button class="tombol" id="b-tema">Mode malam</button>
+</header>
+
+<nav class="duga" aria-label="Kedalaman analisis">
+  <button style="top:14%" data-l="0">Populasi</button>
+  <button style="top:38%" data-l="1">Ringkasan</button>
+  <button style="top:62%" data-l="2">Analisis</button>
+  <button style="top:86%" data-l="3">Forensik</button>
+  <span class="pemberat" id="pemberat"></span>
+</nav>
+
+<div class="panggung"><svg id="laut" viewBox="0 0 1120 720" preserveAspectRatio="xMidYMid meet"></svg><svg id="peta" viewBox="0 0 1120 720" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="cap">Prototipe, bukan aplikasi resmi. Seluruh data, alamat, dan keluaran model di halaman ini rekaan.</div>
+
+<!-- LAPIS 1 -->
+<section class="lembar muka" id="muka0">
+  <p class="objek"><b>Populasi</b>51 wajib pajak sintetis, satu kantor contoh, tahun pajak 2025</p>
+  <p class="kecil" style="margin:0 0 6px">Indikasi pajak belum disetor, seluruh populasi</p>
+  <h1><span>Rp 9,8 sampai Rp 31,4 miliar</span></h1>
+  <p style="color:var(--tinta-2);margin:10px 0 0">Tiap pulau di peta adalah satu wajib pajak. Ukurannya mengikuti potensi, dan letaknya mengikuti sumber potensi terbesarnya.</p>
+  <section><h2>Potensi per kategori peristiwa (skenario tengah)</h2><div id="kategori"></div></section>
+  <section><h2>Seberapa banyak yang tidak tampak di laporan bursa</h2>
+    <div class="baris" style="grid-template-columns:1fr"><span class="jalur" style="height:20px"><b data-w="62" style="background:var(--hijau)"></b><b data-w="38" style="background:var(--magenta)"></b></span></div>
+    <p class="kecil" style="margin:6px 0 0">62% arus lewat bursa berizin. <b style="color:var(--magenta)">38% lewat bursa luar negeri, DEX, dan dompet pribadi</b>, di luar jangkauan laporan bursa.</p></section>
+  <section><h2>Lima wajib pajak teratas</h2>
+    <ul class="daftar5">
+      <li><button data-buka="wp">SIM-0042</button><span>Bursa luar negeri</span><output>Rp 0,98 M</output></li>
+      <li><span class="mono">SIM-0017</span><span>Pihak berelasi</span><output>Rp 0,91 M</output></li>
+      <li><span class="mono">SIM-0031</span><span>Mining</span><output>Rp 0,84 M</output></li>
+      <li><span class="mono">SIM-0008</span><span>Bursa luar negeri</span><output>Rp 0,77 M</output></li>
+      <li><span class="mono">SIM-0025</span><span>Staking dan airdrop</span><output>Rp 0,69 M</output></li>
+    </ul></section>
+</section>
+<section class="lembar muka" id="muka"></section>
+
+<template id="t-wp"><p class="objek"><b>Wajib pajak</b>gugus 7 alamat di 3 blockchain, tahun pajak 2025</p>
+<p class="kecil" style="margin:0 0 6px">Indikasi pajak belum disetor</p>
+  <h1><span id="j-rentang">Rp 412 juta sampai Rp 1,23 miliar</span></h1>
+  <p style="color:var(--tinta-2);margin:10px 0 0">Sebagian besar dari penjualan lewat bursa luar negeri yang belum ditunjuk sebagai pemungut. Ini indikasi untuk ditindaklanjuti, bukan ketetapan.</p>
+
+  <section>
+    <h2>Susunan potensi per skenario</h2>
+    <div class="air-terjun" id="terjun"></div>
+    <div class="kunci"><span><i style="background:var(--jingga)"></i>Bursa luar negeri</span><span><i style="background:var(--dalam)"></i>Staking</span><span><i style="background:repeating-linear-gradient(135deg,var(--tinta-3) 0 3px,transparent 3px 6px)"></i>DEX, belum pasti</span></div>
+  </section>
+
+  <section>
+    <h2>Tiga indikasi utama</h2>
+    <ul class="temuan">
+      <li><b>Setoran ke bursa luar negeri</b><output id="t-ln"></output><p><span class="yakin">keyakinan tinggi</span> 214 setoran senilai Rp 41,2 miliar. PPh 22 final, setor sendiri.<button class="ruj" data-ruj="F-01">F-01</button></p></li>
+      <li><b>Imbalan staking</b><output id="t-stk"></output><p><span class="yakin s">keyakinan sedang</span> Rp 2,1 miliar dari kontrak staking. Tarif Pasal 17.<button class="ruj" data-ruj="F-04">F-04</button></p></li>
+      <li><b>Pertukaran di DEX</b><output id="t-dex"></output><p><span class="yakin r">perlakuan belum pasti</span> Swap senilai Rp 18,6 miliar tanpa pemungut.<button class="ruj" data-ruj="F-05">F-05</button></p></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Saldo on-chain sepanjang 2025 <button class="ruj" data-ruj="F-07">F-07</button></h2>
+    <svg id="pasang" viewBox="0 0 384 92" preserveAspectRatio="none"></svg>
+    <p class="kecil" style="margin:6px 0 0">Per 31 Desember: <b style="color:var(--tinta)">Rp 27,4 miliar</b>. Dilaporkan di SPT: Rp 3,0 miliar.</p>
+  </section>
+
+  <button class="selam" data-l="2">Selami arus dananya</button></template>
+
+<!-- LAPIS 2 -->
+<aside class="lembar periksa">
+  <div class="tab" role="tablist"><button data-tab="profil" aria-selected="true">Profil</button><button data-tab="gugus" aria-selected="false">Gugus</button><button data-tab="pola" aria-selected="false">Pola</button><i id="garis-tab"></i></div>
+  <div class="isi-tab" id="isi-tab"></div>
+</aside>
+<div class="lembar waktu">
+  <button class="putar" id="putar" aria-label="Putar ulang tahun 2025"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button>
+  <div><div class="batang12" id="batang12"></div><input type="range" id="geser" min="1" max="12" value="12" aria-label="Tampilkan arus sampai bulan"></div>
+  <div class="bulan"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span><span>Jun</span><span>Jul</span><span>Agu</span><span>Sep</span><span>Okt</span><span>Nov</span><span>Des</span></div>
+</div>
+
+<!-- LAPIS 3 -->
+<section class="lembar buku">
+  <div>
+    <div class="saring" id="saring"><button aria-pressed="true" data-f="">Semua</button><button aria-pressed="false" data-f="Jual">Penjualan</button><button aria-pressed="false" data-f="Swap">Swap</button><button aria-pressed="false" data-f="Imbalan">Imbalan</button><button aria-pressed="false" data-f="Transfer">Transfer</button><button aria-pressed="false" data-f="!">Hanya yang ganjil</button></div>
+    <table><thead><tr><th>Ruj.</th><th>Waktu 2025 (WIB)</th><th>Chain</th><th>Hash</th><th>Lawan transaksi</th><th>Peristiwa</th><th class="kanan">Nilai</th><th>Heuristik</th><th>Keyakinan</th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+  <div>
+    <h2 id="j-anomali">Deteksi anomali</h2>
+    <svg id="sebar" viewBox="0 0 400 120"></svg>
+    <div class="kecil" style="display:flex;justify-content:space-between"><i class="air">wajar</i><i class="air">skor anomali</i><i class="air">ganjil</i></div>
+    <div class="dua" style="grid-template-columns:1fr">
+      <div><h2 id="j-andil">Mengapa ditandai</h2><div id="andil"></div></div>
+    </div>
+    <div class="dua">
+      <div><h2>Jenis lawan transaksi (model)</h2><div id="jenis"></div></div>
+      <div><h2>Tentang model</h2><p class="kecil" style="margin:0">Isolation Forest untuk anomali dan gradient boosting untuk jenis entitas, dilatih dari label publik. Keluaran di contoh ini rekaan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PENGATURAN -->
+<div class="tirai" id="tirai"></div>
+<aside class="atur" aria-label="Pengaturan pajak">
+  <header><div><h1>Pengaturan pajak</h1><p class="kecil" style="margin:4px 0 0;max-width:56ch">Setiap baris: jenis pajak, peristiwa, tarif, dan masa berlaku. Ubah angkanya dan potensi di Ringkasan dihitung ulang seketika. Tiga tarif berarti skenario rendah, tengah, dan tinggi.</p></div><button class="tutup" id="tutup">Tutup</button></header>
+  <table><thead><tr><th>Aktif</th><th>Jenis pajak</th><th>Peristiwa</th><th>Tarif (%)</th><th>Berlaku dari</th><th>Sampai</th><th>Dasar hukum</th></tr></thead><tbody id="tb-atur"></tbody></table>
+  <button class="tambah" id="tambah">Tambah aturan</button>
+  <p class="kecil" style="margin-top:14px"><span class="pasti">terverifikasi</span> berarti sudah dicek ke sumber resmi. <span class="cek">perlu cek</span> berarti nilai awal yang harus Anda konfirmasi dari naskah peraturannya.</p>
+</aside>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+
+/* ---------- peta arus ---------- */
+const P_WP=[
+ {id:"S",n:"Subjek",t:"subjek",r:0,a:0},
+ {id:"LN",n:"Bursa luar negeri A",t:"ln",r:1,a:-64,v:41.2,m:8,tx:214,atr:"Alamat deposit dikenali dari label publik. Belum ditunjuk sebagai pemungut.",pjk:"PPh 22 final, setor sendiri"},
+ {id:"DN",n:"Bursa dalam negeri B",t:"dn",r:1,a:-16,v:24.8,m:1,tx:96,atr:"Pedagang berizin OJK.",pjk:"Sudah dipungut bursa"},
+ {id:"DEX",n:"DEX",t:"prot",r:1,a:30,v:18.6,m:3,tx:131,atr:"Kontrak router yang terverifikasi.",pjk:"Perlakuan belum pasti"},
+ {id:"STK",n:"Kontrak staking",t:"prot",r:1,a:78,v:2.1,m:2,tx:52,balik:1,atr:"Pola penerimaan berkala dari kontrak.",pjk:"Penghasilan, tarif Pasal 17"},
+ {id:"BR",n:"Bridge",t:"prot",r:1,a:132,v:6.4,m:10,tx:9,atr:"Kontrak bridge berlabel.",pjk:"Bukan pengalihan, pindah chain"},
+ {id:"MX",n:"Mixer",t:"risiko",r:1,a:190,v:3.1,m:12,tx:4,atr:"Label layanan pengabur.",pjk:"Indikator risiko"},
+ {id:"DS",n:"Dompet sendiri",t:"sendiri",r:1,a:244,v:12.9,m:1,tx:38,atr:"Masuk gugus yang sama dengan subjek.",pjk:"Bukan objek"},
+ {id:"TR",n:"Alamat di Tron",t:"dompet",r:2,a:132,v:6.4,m:10,dari:"BR",tx:9,atr:"Sisi terima bridge, cocok jumlah dan waktu.",pjk:"Diduga milik subjek"},
+ {id:"PT",n:"Jejak terputus",t:"risiko",r:2,a:190,v:3.1,m:12,dari:"MX",tx:0,atr:"Tidak dapat diikuti dengan data publik.",pjk:"Catat sebagai keterbatasan"},
+ {id:"LN2",n:"Bursa luar negeri C",t:"ln",r:3,a:116,v:5.9,m:11,dari:"TR",heur:1,tx:6,atr:"Setoran dari alamat Tron yang diduga milik subjek.",pjk:"Masuk skenario tinggi"}
+];
+const P_PR=[
+ {id:"B",n:"Bursa dalam negeri B",t:"dn",r:0,a:0,v:4960,tx:"1,9 juta",m:1,atr:"Pedagang berizin OJK. Hot wallet dikenali dari label publik.",pjk:"Pemungut PPh 22 final"},
+ {id:"NR",n:"Nasabah ritel",t:"dompet",r:1,a:-178,v:3120,m:1,tx:"41.200 alamat deposit",balik:1,atr:"Alamat deposit dengan setoran di bawah Rp 1 miliar setahun.",pjk:"Dasar uji kewajaran"},
+ {id:"NB",n:"Nasabah besar",t:"dompet",r:1,a:-128,v:1840,m:1,tx:"86 alamat deposit",balik:1,atr:"Alamat deposit dengan setoran di atas Rp 1 miliar setahun.",pjk:"Kandidat pemeriksaan"},
+ {id:"LN",n:"Bursa luar negeri",t:"ln",r:1,a:-38,v:2260,m:1,tx:"3.410",atr:"Arus keluar ke alamat berlabel bursa asing.",pjk:"Penjualan berpindah ke luar negeri"},
+ {id:"DD",n:"Dompet dingin",t:"sendiri",r:1,a:22,v:1450,m:1,tx:"212",atr:"Alamat simpanan milik bursa.",pjk:"Bukan objek"},
+ {id:"PP",n:"Pembuat pasar",t:"prot",r:1,a:145,v:610,m:3,tx:"9.800",atr:"Pola dua arah berfrekuensi tinggi.",pjk:"Perlu perlakuan tersendiri"},
+ {id:"MX",n:"Mixer",t:"risiko",r:1,a:212,v:18,m:9,tx:"7",atr:"Label layanan pengabur.",pjk:"Indikator risiko"},
+ {id:"WP",n:"SIM-0042",t:"dompet",r:2,a:-138,v:24.8,m:1,dari:"NB",balik:1,tx:"96",atr:"Salah satu dari 86 nasabah besar.",pjk:"Lihat objek wajib pajak"},
+ {id:"LA",n:"Bursa luar negeri A",t:"ln",r:2,a:-68,v:1320,m:2,dari:"LN",tx:"1.980",atr:"Tujuan terbesar arus keluar.",pjk:"Belum ditunjuk sebagai pemungut"}
+];
+let P=P_WP,U="wp";
+const R=[0,150,258,338],CX=560,CY=360,peta=$("#peta");
+const nilai=v=>v>=1000?"Rp "+(v/1000).toFixed(2).replace(".",",")+" T":"Rp "+String(v).replace(".",",")+" M";
+function gambar(){peta.innerHTML="";const maks=Math.max(...P.map(p=>p.v||0));
+P.forEach(p=>{const q=p.a*Math.PI/180;p.x=CX+R[p.r]*Math.cos(q);p.y=CY+R[p.r]*Math.sin(q)});const pusat=P[0].id;
+[395,300].forEach(r=>el("circle",{class:"cincin tipis",cx:CX,cy:CY,r},peta));
+R.slice(1).forEach((r,i)=>{el("circle",{class:"cincin",cx:CX,cy:CY,r},peta);el("text",{class:"lompat",x:CX+6,y:CY-r-5},peta).textContent=(i+1)+" lompatan"});
+const gS=el("g",{id:"gS"},peta),gP=el("g",{id:"gP"},peta);
+P.filter(p=>p.r).forEach(p=>{
+  const a=cari(p.dari||pusat),mx=(a.x+p.x)/2,my=(a.y+p.y)/2,dx=p.x-a.x,dy=p.y-a.y,k=.16;
+  const d=`M${a.x} ${a.y} Q${mx-dy*k} ${my+dx*k} ${p.x} ${p.y}`,g=el("g",{class:"sisi","data-id":p.id,"data-m":p.m},gS),w=2.5+p.v/maks*18;
+  el("path",{class:`dasar t-${p.t}`+(p.heur?" duga-heur":""),d,"stroke-width":w},g);
+  el("path",{class:`riak t-${p.t}`+(p.balik?" balik":""),d,"stroke-width":Math.min(4,1.6+w/7),style:`animation-duration:${(2.4-p.v/maks*1.3).toFixed(2)}s`},g);
+  el("text",{x:mx-dy*k*.5,y:my+dx*k*.5-w/2-4,"text-anchor":"middle"},g).textContent=nilai(p.v);
+});
+P.forEach(p=>{
+  const g=el("g",{class:`pulau t-${p.t}`,"data-id":p.id,"data-m":p.m||0,tabindex:0,role:"button","aria-label":p.n},gP),s=p.r?17:24;
+  if(!p.r)el("circle",{class:"gema",cx:p.x,cy:p.y,r:20},g);
+  if(p.t==="ln"||p.t==="dn")el("rect",{class:"bentuk",x:p.x-s,y:p.y-s,width:2*s,height:2*s,rx:3},g);
+  else if(p.t==="prot")el("path",{class:"bentuk",d:`M${p.x} ${p.y-s-3}L${p.x+s+3} ${p.y}L${p.x} ${p.y+s+3}L${p.x-s-3} ${p.y}Z`},g);
+  else if(p.t==="risiko")el("path",{class:"bentuk",d:`M${p.x} ${p.y-s-2}L${p.x+s+2} ${p.y+s}L${p.x-s-2} ${p.y+s}Z`},g);
+  else el("circle",{class:"bentuk",cx:p.x,cy:p.y,r:s},g);
+  const kiri=p.r&&Math.cos(p.a*Math.PI/180)<-.2;
+  el("text",{x:p.r?p.x+(kiri?-s-9:s+9):p.x,y:p.r?p.y+4:p.y+s+20,"text-anchor":p.r?(kiri?"end":"start"):"middle"},g).textContent=p.n;
+});
+const gema=$(".pulau .gema",peta);if(!gema){const c=el("circle",{class:"gema",cx:CX,cy:CY,r:20});gP.firstChild.insertBefore(c,gP.firstChild.firstChild)}
+sampai(+$("#geser").value)}
+const cari=id=>P.find(p=>p.id===id);
+peta.addEventListener("mouseover",e=>{const g=e.target.closest(".pulau");if(!g)return;const id=g.dataset.id;peta.classList.add("redup");
+  $$(".pulau,.sisi",peta).forEach(x=>{const p=cari(x.dataset.id);x.classList.toggle("sorot",x.dataset.id===id||(p.dari||P[0].id)===id||(x.classList.contains("pulau")&&(cari(id).dari||P[0].id)===x.dataset.id))})});
+peta.addEventListener("mouseout",()=>{peta.classList.remove("redup")});
+let pilih="S",tabKini="profil";
+function pilihPulau(id){pilih=id;$$(".pulau",peta).forEach(g=>g.classList.toggle("pilih",g.dataset.id===id));tab(tabKini)}
+peta.addEventListener("click",e=>{const g=e.target.closest(".pulau");if(!g)return;if(document.body.dataset.lapis!=="2")lapis(2);tabKini="profil";pilihPulau(g.dataset.id)});
+peta.addEventListener("keydown",e=>{if(e.key==="Enter")e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))});
+
+/* ---------- kedalaman ---------- */
+const atas={0:"14%",1:"38%",2:"62%",3:"86%"};
+function lapis(n,ruj){document.body.dataset.lapis=n;$("#pemberat").style.top=atas[n];
+  $$(".duga button").forEach(b=>b.setAttribute("aria-current",b.dataset.l==n));
+  if(n==2)tab(tabKini);
+  if(n==3){isiTabel("");if(ruj)pilihBaris(ruj,true)}
+  $("#nama-objek").textContent=n==0?"Populasi, 51 wajib pajak":U==="wp"?"Wajib pajak SIM-0042":"Perantara, Bursa dalam negeri B";
+  $$(".menu-objek button").forEach(b=>b.setAttribute("aria-current",b.dataset.u===(n==0?"pop":U)))}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(b)lapis(+b.dataset.l);const r=e.target.closest("[data-ruj]");if(r)lapis(3,r.dataset.ruj)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.body.classList.remove("buka-atur");$("#pilih-objek").classList.remove("buka")}if(e.target.tagName==="INPUT")return;if("0123".includes(e.key))lapis(+e.key);if(e.key==="Escape")document.body.classList.remove("buka-atur")});
+
+
+/* ---------- aturan pajak dan hitung ulang ---------- */
+const aturan=[
+ {k:"ln",j:"PPh 22 final",p:"Jual lewat bursa luar negeri",t:[1],d:"2025-08-01",s:"",h:"PMK 50/2025",ok:1,on:1},
+ {k:"dn",j:"PPh 22 final",p:"Jual lewat pedagang berizin",t:[0.21],d:"2025-08-01",s:"",h:"PMK 50/2025",ok:1,on:1},
+ {k:"stk",j:"PPh Pasal 17",p:"Imbalan staking",t:[0,25,30],d:"2022-05-01",s:"",h:"Ketentuan umum PPh",on:1},
+ {k:"dex",j:"PPh 22 final",p:"Tukar di DEX",t:[0,0.21,1],d:"2025-08-01",s:"",h:"Tafsir PMK 50/2025",on:1},
+ {k:"",j:"PPh Pasal 17",p:"Airdrop dan mining",t:[0,25,30],d:"2022-05-01",s:"",h:"Ketentuan umum PPh",on:1},
+ {k:"",j:"PPh 22 final",p:"Jual, pedagang terdaftar",t:[0.1],d:"2022-05-01",s:"2025-07-31",h:"PMK 68/2022",on:1},
+ {k:"",j:"PPh 22 final",p:"Jual, pedagang tidak terdaftar",t:[0.2],d:"2022-05-01",s:"2025-07-31",h:"PMK 68/2022",on:1},
+ {k:"",j:"PPN besaran tertentu",p:"Beli, pedagang terdaftar",t:[0.11],d:"2022-05-01",s:"2025-07-31",h:"PMK 68/2022",on:1},
+ {k:"",j:"PPN besaran tertentu",p:"Beli, pedagang tidak terdaftar",t:[0.22],d:"2022-05-01",s:"2025-07-31",h:"PMK 68/2022",on:1}
+];
+const dasar={ln:41200,stk:2100,dex:18600};/* juta rupiah */
+const rp=j=>j>=1000?"Rp "+(j/1000).toFixed(2).replace(".",",")+" M":"Rp "+Math.round(j)+" jt";
+const rpPanjang=j=>j>=1000?"Rp "+(j/1000).toFixed(2).replace(".",",")+" miliar":"Rp "+Math.round(j)+" juta";
+const tarif=(k,s)=>{const a=aturan.find(x=>x.k===k);if(!a||!a.on)return 0;return (a.t.length>1?a.t[s]:a.t[0])||0};
+function hitung(){if(!$("#terjun"))return;
+  const sk=[0,1,2].map(s=>["ln","stk","dex"].map(k=>dasar[k]*tarif(k,s)/100)),tot=sk.map(a=>a.reduce((x,y)=>x+y,0)),maks=Math.max(...tot,1);
+  $("#j-rentang").textContent=tot[0]===tot[2]?rpPanjang(tot[0]):rpPanjang(tot[0])+" sampai "+rpPanjang(tot[2]);
+  $("#terjun").innerHTML=["Rendah","Tengah","Tinggi"].map((n,s)=>`<div class="baris"><span>${n}</span><span class="jalur">${sk[s].map(v=>`<b data-w="${v/maks*100}"></b>`).join("")}</span><output>${rp(tot[s])}</output></div>`).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$$("#terjun b").forEach(b=>b.style.width=b.dataset.w+"%")));
+  const rent=k=>{const a=sk[0]["ln stk dex".split(" ").indexOf(k)],b=sk[2]["ln stk dex".split(" ").indexOf(k)];return a===b?rp(a):rp(a).replace(" jt","")+" sampai "+rp(b).replace("Rp ","")};
+  $("#t-ln").textContent=rent("ln");$("#t-stk").textContent=rent("stk");$("#t-dex").textContent=rent("dex");
+}
+function tabelAtur(){
+  $("#tb-atur").innerHTML=aturan.map((a,i)=>`<tr class="${a.on?"":"mati"}"><td><input type="checkbox" data-i="${i}" data-b="on" ${a.on?"checked":""} style="width:auto" aria-label="Aktif"></td>
+   <td><input value="${a.j}" data-i="${i}" data-b="j"></td><td><input value="${a.p}" data-i="${i}" data-b="p"></td>
+   <td style="white-space:nowrap">${a.t.map((v,n)=>`<input class="pct" inputmode="decimal" value="${String(v).replace(".",",")}" data-i="${i}" data-b="t" data-n="${n}" aria-label="Tarif">`).join(" ")}</td>
+   <td><input type="date" value="${a.d}" data-i="${i}" data-b="d"></td><td><input type="date" value="${a.s}" data-i="${i}" data-b="s"></td>
+   <td>${a.h}<br><span class="${a.ok?"pasti":"cek"}">${a.ok?"terverifikasi":"perlu cek"}</span></td></tr>`).join("")}
+$("#tb-atur").addEventListener("input",e=>{const t=e.target,a=aturan[t.dataset.i];if(!a)return;
+  if(t.dataset.b==="t")a.t[t.dataset.n]=parseFloat(t.value.replace(",","."))||0;else if(t.dataset.b==="on"){a.on=t.checked;t.closest("tr").classList.toggle("mati",!a.on)}else a[t.dataset.b]=t.value;hitung()});
+$("#tambah").onclick=()=>{aturan.push({k:"",j:"",p:"",t:[0],d:"",s:"",h:"Isi dasar hukum",on:1});tabelAtur();$("#tb-atur tr:last-child input[data-b=j]").focus()};
+$("#b-atur").onclick=()=>document.body.classList.add("buka-atur");
+$("#tutup").onclick=$("#tirai").onclick=()=>document.body.classList.remove("buka-atur");
+tabelAtur();
+
+/* ---------- pasang surut saldo ---------- */
+function pasang(){const s=$("#pasang");if(!s)return;const v=[6.1,7.4,9.8,9.1,12.6,14.9,13.2,19.5,23.8,21.4,25.9,27.4],X=i=>8+i*(368/11),Y=y=>84-y/30*76;
+  const d=v.map((y,i)=>(i?"L":"M")+X(i)+" "+Y(y)).join("");
+  el("path",{d:d+`L${X(11)} 88L${X(0)} 88Z`,fill:"var(--air-2)"},s);
+  const g=el("path",{d,fill:"none",stroke:"var(--dalam)","stroke-width":2,"vector-effect":"non-scaling-stroke","stroke-dasharray":900,"stroke-dashoffset":900,style:"transition:stroke-dashoffset 1.6s var(--keluar)"},s);
+  el("line",{x1:0,x2:384,y1:Y(3),y2:Y(3),stroke:"var(--magenta)","stroke-dasharray":"4 4","vector-effect":"non-scaling-stroke"},s);
+  el("circle",{cx:X(11),cy:Y(27.4),r:4,fill:"var(--magenta)"},s);
+  setTimeout(()=>g.style.strokeDashoffset=0,300)}
+
+/* ---------- tab pemeriksa ---------- */
+const jam=[2,1,0,0,1,3,9,14,18,22,25,21,19,24,27,23,20,26,31,36,34,28,17,8];
+function dial(){const m=Math.max(...jam);let h=`<svg viewBox="-10 -10 220 220" style="width:190px;display:block;margin:6px auto 2px">`;
+  h+=`<circle cx="100" cy="100" r="34" fill="none" stroke="var(--kontur)"/><circle cx="100" cy="100" r="88" fill="none" stroke="var(--kontur)" stroke-dasharray="2 5"/>`;
+  jam.forEach((v,i)=>{const a=(i*15-90+7.5)*Math.PI/180,r1=36,r2=36+v/m*50;h+=`<line x1="${100+r1*Math.cos(a)}" y1="${100+r1*Math.sin(a)}" x2="${100+r2*Math.cos(a)}" y2="${100+r2*Math.sin(a)}" stroke="${v>m*.5?"var(--magenta)":"var(--tinta-2)"}" stroke-width="7" style="stroke-dasharray:60;stroke-dashoffset:60;animation:tumbuh .7s ${i*18}ms var(--keluar) forwards"/>`});
+  [[0,"00"],[6,"06"],[12,"12"],[18,"18"]].forEach(([j,t])=>{const a=(j*15-90)*Math.PI/180;h+=`<text x="${100+97*Math.cos(a)}" y="${104+97*Math.sin(a)}" text-anchor="middle" font-size="10" fill="var(--tinta-3)">${t}</text>`});
+  return h+`<text x="100" y="97" text-anchor="middle" font-size="10" fill="var(--tinta-3)">jam aktif</text><text x="100" y="111" text-anchor="middle" font-size="12" font-weight="600" fill="var(--tinta)">WIB</text></svg>`}
+const ukur=(a)=>a.map(([n,v])=>`<div class="ukur"><span>${n}</span><span class="b"><i data-w="${v}"></i></span><span class="kanan">${v}</span></div>`).join("");
+const isi={
+ profil(){const p=cari(pilih);if(p.t==="subjek")return `<h1 style="font-size:19px">Subjek</h1><p class="kecil" style="margin:2px 0 12px">Gugus 7 alamat di 3 blockchain</p>
+   <h2>Sidik jam: kapan dompet ini aktif</h2>${dial()}<p class="kecil" style="text-align:center;margin:0 0 14px">Aktif 06.00 sampai 23.00 WIB, tanpa geser musim panas</p>
+   <h2>Skor Nexus Indonesia: 86 dari 100</h2>${ukur([["Bursa berizin OJK",95],["Stablecoin rupiah",80],["Lawan transaksi",72],["Jam aktif",64],["Hari libur nasional",41]])}`;
+  return `<h1 style="font-size:19px">${p.n}</h1><p class="kecil" style="margin:2px 0 14px">${p.r?p.r+" lompatan dari pusat":"Pusat peta"}</p>
+   <dl><dt>Nilai arus</dt><dd><i class="air">${nilai(p.v)}</i></dd><dt>Transaksi</dt><dd>${p.tx}</dd><dt>Mulai aktif</dt><dd>${["","Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"][p.m]} 2025</dd><dt>Dasar atribusi</dt><dd>${p.atr}</dd><dt>Makna pajak</dt><dd><b>${p.pjk}</b></dd></dl>`},
+ gugus(){if(U==="pr")return `<h2>Nasabah besar: 86 alamat deposit, 37% arus masuk</h2><p class="kecil" style="margin:0 0 8px">Tiap baris adalah satu alamat deposit, yaitu satu akun nasabah. Identitasnya ada pada bursa.</p>
+   <ul class="alamat" style="margin-top:0">${[["TDemo…k1","Rp 61,3 M","412 setoran"],["0xdemo…k2","Rp 48,9 M","97 setoran"],["TDemo…k3","Rp 37,2 M","1.204 setoran"],["0xdemo…a1","Rp 24,8 M","SIM-0042"],["bc1demo…k5","Rp 22,1 M","18 setoran"],["TDemo…k6","Rp 19,6 M","233 setoran"]].map(a=>`<li><span class="mono">${a[0]}</span><span class="cip">${a[2]}</span><i class="air">${a[1]}</i></li>`).join("")}</ul>
+   <h2 style="margin-top:18px">Sebaran nasabah menurut nilai setoran</h2>${ukur([["Di bawah Rp 100 juta",71],["Rp 100 juta sampai 1 miliar",22],["Rp 1 sampai 10 miliar",6],["Di atas Rp 10 miliar",1]])}`;
+  return `<h2>Dari ratusan setoran ke satu akun</h2>
+   <svg viewBox="0 0 330 150" style="width:100%;display:block">${Array.from({length:22},(_,i)=>`<path d="M14 ${8+i*6.3} C 90 ${8+i*6.3}, 110 ${[35,75,115][i%3]}, 168 ${[35,75,115][i%3]}" fill="none" stroke="var(--jingga)" stroke-width="1" opacity=".55" stroke-dasharray="220" stroke-dashoffset="220" style="animation:tumbuh .9s ${i*25}ms var(--keluar) forwards"/>`).join("")}
+   ${[35,75,115].map(y=>`<rect x="168" y="${y-9}" width="18" height="18" rx="2" fill="var(--darat)" stroke="var(--jingga)"/><path d="M186 ${y} C 240 ${y}, 240 75, 286 75" fill="none" stroke="var(--jingga)" stroke-width="5" opacity=".4"/>`).join("")}
+   <circle cx="298" cy="75" r="13" fill="var(--magenta)"/>
+   <text x="14" y="146" font-size="10.5" fill="var(--tinta-2)">214 setoran</text><text x="150" y="146" font-size="10.5" fill="var(--tinta-2)">3 alamat deposit</text><text x="270" y="146" font-size="10.5" fill="var(--tinta-2)">1 akun</text></svg>
+   <p class="kecil" style="margin:8px 0 14px">Bursa memberi tiap nasabah alamat deposit tetap. Setoran berulang ke alamat yang sama mengarah ke satu akun, yang identitasnya dapat diminta ke bursa.</p>
+   <h2>Tujuh alamat, satu pengendali (indikasi)</h2><ul class="alamat">${[["0xdemo…a1","Ethereum","Titik awal","tinggi"],["0xdemo…a1","BNB Chain","Alamat EVM sama","tinggi"],["0xdemo…a1","Polygon","Alamat EVM sama","tinggi"],["0xdemo…b7","Ethereum","Sumber dana pertama","sedang"],["TDemo…c3","Tron","Cocok bridge","sedang"],["bc1demo…d9","Bitcoin","Input bersama","tinggi"],["bc1demo…e2","Bitcoin","Alamat kembalian","sedang"]].map(a=>`<li><span class="mono">${a[0]}</span><span class="cip">${a[2]}</span><span class="yakin ${a[3]==="sedang"?"s":""}">${a[3]}</span></li>`).join("")}</ul>`},
+ pola(){if(U==="pr")return `<h2>Pola pada arus bursa</h2><ul class="alamat" style="margin-top:0">
+   <li><b>Arus keluar melonjak</b><span class="kecil">ke bursa luar negeri, sejak Agustus</span><button class="ruj" data-ruj="P-03">P-03</button></li>
+   <li><b>Setoran dipecah</b><span class="kecil">1.204 setoran ke satu akun</span><button class="ruj" data-ruj="P-04">P-04</button></li>
+   <li><b>Dua arah berfrekuensi tinggi</b><span class="kecil">pembuat pasar</span><button class="ruj" data-ruj="P-05">P-05</button></li></ul>
+   <h2 style="margin-top:18px">Arus keluar menurut tujuan</h2>${ukur([["Bursa luar negeri",52],["Dompet dingin",33],["Pembuat pasar",14],["Lainnya",1]])}`;
+  const p=cari(pilih);return `<h2>Pola yang ditemukan model</h2>
+   <ul class="alamat" style="margin-top:0">
+   <li><b>Pecah setoran</b><span class="kecil">12 setoran serupa dalam 2 jam</span><button class="ruj" data-ruj="F-08">F-08</button></li>
+   <li><b>Rantai kupas</b><span class="kecil">5 lompatan sebelum mixer</span><button class="ruj" data-ruj="F-06">F-06</button></li>
+   <li><b>Pindah chain kilat</b><span class="kecil">bridge lalu bursa, 4 menit</span><button class="ruj" data-ruj="F-02">F-02</button></li>
+   <li><b>Dompet tidur aktif lagi</b><span class="kecil">diam 14 bulan</span><button class="ruj" data-ruj="F-09">F-09</button></li></ul>
+   <h2 style="margin-top:18px">Kemiripan perilaku</h2><p class="kecil" style="margin:0 0 6px">Gugus ini paling mirip dengan kelompok:</p>
+   ${ukur([["Pedagang aktif perorangan",78],["Penambang",9],["Entitas usaha",8],["Layanan",5]])}`}
+};
+function tab(t){tabKini=t;const b=$$(".tab button");b.forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===t));
+  $("#garis-tab").style.transform=`translateX(${b.findIndex(x=>x.dataset.tab===t)*100}%)`;
+  $("#isi-tab").innerHTML="<div>"+isi[t]()+"</div>";requestAnimationFrame(()=>requestAnimationFrame(()=>$$("#isi-tab [data-w]").forEach(i=>i.style.width=i.dataset.w+"%")))}
+$$(".tab button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:"@keyframes tumbuh{to{stroke-dashoffset:0}}"}));
+
+
+/* ---------- garis waktu ---------- */
+const vol=[9,11,16,13,19,22,18,31,38,29,36,24],b12=$("#batang12");
+b12.innerHTML=vol.map(v=>`<i style="height:${v/38*100}%"></i>`).join("");
+function sampai(m){$$("i",b12).forEach((i,k)=>{i.className=k+1<m?"lalu":k+1==m?"kini":""});
+  $$(".sisi,.pulau",peta).forEach(x=>x.classList.toggle("belum",+x.dataset.m>m))}
+$("#geser").oninput=e=>sampai(+e.target.value);
+let putar=null;$("#putar").onclick=()=>{if(putar){clearInterval(putar);putar=null;return}let m=0;putar=setInterval(()=>{m++;$("#geser").value=m;sampai(m);if(m>=12){clearInterval(putar);putar=null}},520)};
+
+/* ---------- buku bukti dan model ---------- */
+const DATA_WP=[
+ ["F-01","2025-09-14 21:42","Tron","demo…a01","Bursa luar negeri A","Jual","Rp 1,84 M","Label alamat deposit","tinggi"],
+ ["F-01","2025-10-02 20:15","Tron","demo…a02","Bursa luar negeri A","Jual","Rp 2,10 M","Label alamat deposit","tinggi"],
+ ["F-02","2025-10-19 09:03","Ethereum","demo…b11","Bridge ke Tron","Transfer","Rp 6,40 M","Cocok jumlah dan waktu","sedang",1],
+ ["F-03","2025-11-05 13:27","Ethereum","demo…c21","Bursa dalam negeri B","Jual","Rp 0,92 M","Label PAKD berizin OJK","tinggi"],
+ ["F-04","2025-11-30 07:00","Ethereum","demo…d31","Kontrak staking","Imbalan","Rp 41 jt","Pola berkala dari kontrak","sedang"],
+ ["F-05","2025-12-08 22:51","Ethereum","demo…e41","DEX","Swap","Rp 310 jt","Dekode event swap","tinggi"],
+ ["F-06","2025-12-11 23:40","Ethereum","demo…f51","Mixer","Transfer","Rp 0,78 M","Label layanan pengabur","tinggi",1],
+ ["F-08","2025-11-21 19:10","Tron","demo…g61","Bursa luar negeri A","Jual","Rp 96 jt x 12","Agregasi setoran serupa","sedang",1],
+ ["F-09","2025-08-03 08:12","Bitcoin","demo…h71","Dompet sendiri","Transfer","Rp 4,20 M","Input bersama","tinggi",1],
+ ["F-07","2025-12-31 23:59","3 chain","saldo","Rekap saldo akhir tahun","Transfer","Rp 27,4 M","Saldo historis x harga","tinggi"]
+];
+const DATA_PR=[
+ ["P-01","2025-08-31 23:59","Semua","rekap","Setoran nasabah, Agustus","Jual","Rp 0,61 T","Agregasi alamat deposit","tinggi"],
+ ["P-02","2025-09-30 23:59","Semua","rekap","Setoran nasabah, September","Jual","Rp 0,74 T","Agregasi alamat deposit","tinggi"],
+ ["P-03","2025-09-12 03:14","Tron","demo…p31","Bursa luar negeri A","Transfer","Rp 86,0 M","Label bursa asing","tinggi",1],
+ ["P-04","2025-10-07 11:02","Tron","demo…p41","Nasabah TDemo…k3","Jual","Rp 31 jt x 1.204","Agregasi setoran serupa","sedang",1],
+ ["P-05","2025-11-18 14:40","Ethereum","demo…p51","Pembuat pasar","Transfer","Rp 12,4 M","Pola dua arah","sedang"],
+ ["P-06","2025-12-31 23:59","Semua","rekap","PPh 22 semestinya vs disetor","Jual","Rp 0,7 M","Uji kewajaran","sedang"]
+];
+let data=DATA_WP;
+const andil={
+ "P-03":[["Nilai 40 kali median arus keluar",.37],["Pukul 03.14 WIB",.19],["Tujuan bursa belum ditunjuk",.16],["Aset umum (USDT)",-.05]],
+ "P-04":[["1.204 setoran serupa",.42],["Nilai seragam",.22],["Satu alamat deposit",.13],["Jam kerja WIB",-.06]],
+ "F-02":[["Lawan transaksi baru",.34],["Nilai jauh di atas median",.29],["Pindah chain dalam 4 menit",.21],["Jam kerja WIB",-.06]],
+ "F-06":[["Tujuan layanan pengabur",.41],["Jumlah bulat",.18],["Pukul 23.40 WIB",.12],["Riwayat lawan transaksi",-.04]],
+ "F-08":[["12 setoran serupa dalam 2 jam",.38],["Nilai tepat di bawah ambang",.27],["Alamat deposit sama",.14],["Aset umum (USDT)",-.05]],
+ "F-09":[["Diam 14 bulan lalu aktif",.36],["Seluruh saldo dipindah",.24],["Tepat setelah aturan baru berlaku",.15],["Tujuan dompet sendiri",-.08]]
+};
+const jenis={"P-03":[["Bursa",.96],["Layanan pembayaran",.02],["Mixer",.01]],"P-04":[["Dompet pribadi",.58],["Entitas usaha",.33],["Layanan",.07]],"F-02":[["Bridge",.88],["DEX",.07],["Bursa",.03]],"F-06":[["Mixer",.94],["Layanan lain",.04],["Bursa",.01]],"F-08":[["Bursa",.93],["Layanan pembayaran",.04],["Mixer",.01]],"F-09":[["Dompet pribadi",.81],["Bursa",.11],["Entitas usaha",.06]]};
+function isiTabel(f){$$("#saring button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
+  $("#tb").innerHTML=data.filter(r=>!f||(f==="!"?r[9]:r[5]===f)).map(r=>`<tr data-ruj="${r[0]}" class="${r[9]?"ganjil":""}"><td class="mono">${r[0]}</td><td>${r[1].slice(5)}</td><td>${r[2]}</td><td class="mono">${r[3]}</td><td class="lebar">${r[4]}</td><td>${r[5]}</td><td class="kanan"><i class="air">${r[6]}</i></td><td class="lebar">${r[7]}</td><td><span class="yakin ${r[8]==="sedang"?"s":""}">${r[8]}</span></td></tr>`).join("")}
+$("#saring").onclick=e=>{const b=e.target.closest("button");if(b)isiTabel(b.dataset.f)};
+$("#tb").onclick=e=>{const r=e.target.closest("tr");if(r)pilihBaris(r.dataset.ruj)};
+function pilihBaris(ruj,gulir){$$("#tb tr").forEach(r=>r.classList.toggle("pilih",r.dataset.ruj===ruj));
+  const b=$(`#tb tr[data-ruj="${ruj}"]`);if(gulir&&b)b.scrollIntoView({block:"nearest"});
+  $$("#sebar circle").forEach(c=>c.classList.toggle("pilih",c.dataset.ruj===ruj));
+  const a=andil[ruj];$("#j-andil").textContent=a?"Mengapa "+ruj+" ditandai":"Baris "+ruj+" tidak ditandai model";
+  $("#andil").innerHTML=a?a.map(([n,v])=>`<div class="andil"><span>${n}</span><span class="p"><i class="${v<0?"neg":""}" data-v="${v}"></i></span><span class="kanan">${v>0?"+":""}${v.toFixed(2).replace(".",",")}</span></div>`).join(""):`<p class="kecil" style="margin:0">Skor anomalinya berada di rentang wajar. Pilih titik berwarna pada grafik untuk melihat contoh yang ditandai.</p>`;
+  $("#jenis").innerHTML=jenis[ruj]?ukur(jenis[ruj].map(([n,v])=>[n,Math.round(v*100)])):`<p class="kecil" style="margin:0">Pilih transaksi yang ditandai.</p>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{$$("#andil i").forEach(i=>{const v=+i.dataset.v;i.style.width=Math.abs(v)*100+"%";if(v<0)i.style.left=50-Math.abs(v)*100+"%"});$$("#jenis [data-w]").forEach(i=>i.style.width=i.dataset.w+"%")}))}
+(function(){const s=$("#sebar");let z=7;const acak=()=>(z=(z*16807)%2147483647)/2147483647;
+  el("line",{x1:0,x2:400,y1:112,y2:112,stroke:"var(--kontur)"},s);el("line",{x1:312,x2:312,y1:4,y2:112,stroke:"var(--magenta)","stroke-dasharray":"3 4"},s);
+  for(let i=0;i<150;i++){const x=Math.pow(acak(),2.4)*290+8;el("circle",{cx:x,cy:14+acak()*90,r:2.6},s)}
+  })();
+function titikGanjil(){const s=$("#sebar");$$("circle.ganjil",s).forEach(c=>c.remove());
+  (U==="wp"?[["F-08",330,40],["F-02",348,72],["F-09",366,28],["F-06",386,58]]:[["P-04",338,64],["P-03",378,36]]).forEach(([r,x,y])=>{const c=el("circle",{cx:x,cy:y,r:5.5,class:"ganjil","data-ruj":r,tabindex:0},s);c.onclick=()=>pilihBaris(r,true)});
+  $("#j-anomali").textContent=U==="wp"?"Deteksi anomali: 812 transaksi, 4 ditandai":"Deteksi anomali: 1,9 juta transaksi, 2 ditandai di contoh"}
+
+/* ---------- objek analisis ---------- */
+const MUKA_PR=`<p class="objek"><b>Perantara</b>bursa berizin OJK, Agustus sampai Desember 2025</p>
+  <p class="kecil" style="margin:0 0 6px">Indikasi PPh 22 kurang dipungut</p>
+  <h1><span>Rp 0,7 sampai Rp 2,4 miliar</span></h1>
+  <p style="color:var(--tinta-2);margin:10px 0 0">Uji kewajaran: arus setoran nasabah dibanding pajak yang disetor bursa. Angka setoran pajak di sini sintetis.</p>
+  <section><h2>Cara menghitungnya</h2><dl class="hitung">
+    <dt>Arus masuk dari nasabah</dt><dd>Rp 4,96 T<button class="ruj" data-ruj="P-01">P-01</button></dd>
+    <dt>Perkiraan yang dijual (63 sampai 79%)</dt><dd>Rp 3,1 sampai 3,9 T</dd>
+    <dt>PPh 22 semestinya, 0,21%</dt><dd>Rp 6,5 sampai 8,2 M</dd>
+    <dt>PPh 22 disetor</dt><dd>Rp 5,8 M</dd>
+    <dt class="jumlah">Selisih</dt><dd class="jumlah">Rp 0,7 sampai 2,4 M<button class="ruj" data-ruj="P-06">P-06</button></dd></dl></section>
+  <section><h2>Yang perlu diperhatikan</h2><ul class="temuan">
+    <li><b>86 nasabah besar</b><output>37% arus</output><p><span class="yakin">keyakinan tinggi</span> Tiap alamat deposit adalah satu akun. Daftar ini bahan permintaan data ke bursa.</p></li>
+    <li><b>Arus keluar ke bursa luar negeri</b><output>Rp 2,26 T</output><p><span class="yakin s">keyakinan sedang</span> Penjualan berpindah ke tempat bertarif 1% tanpa pemungut.<button class="ruj" data-ruj="P-03">P-03</button></p></li>
+    <li><b>Perdagangan di dalam bursa</b><output>tidak tampak</output><p><span class="yakin r">keterbatasan</span> Jual beli antar nasabah tidak tercatat di blockchain, sehingga rentangnya lebar.</p></li></ul></section>
+  <button class="selam" data-l="2">Selami arus dananya</button>`;
+function objek(u,langsung){
+  if(u==="pop"){lapis(0);return}
+  const ganti=()=>{U=u;P=u==="wp"?P_WP:P_PR;data=u==="wp"?DATA_WP:DATA_PR;gambar();
+    $("#muka").innerHTML=u==="wp"?$("#t-wp").innerHTML:MUKA_PR;hitung();pasang();titikGanjil();
+    tabKini="profil";pilihPulau(P[0].id);isiTabel("");pilihBaris(u==="wp"?"F-06":"P-04");
+    lapis(document.body.dataset.lapis==0?1:+document.body.dataset.lapis);peta.classList.remove("ganti")};
+  if(langsung)return ganti();peta.classList.add("ganti");setTimeout(ganti,320)}
+$("#b-objek").onclick=e=>{e.stopPropagation();$("#pilih-objek").classList.toggle("buka")};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(b)objek(b.dataset.u);const o=e.target.closest("[data-buka]");if(o){objek("wp",true);lapis(1)}$("#pilih-objek").classList.remove("buka")});
+
+/* ---------- populasi: kepulauan wajib pajak ---------- */
+(function(){const L=$("#laut"),S=[
+  ["Bursa luar negeri",300,215,14,"var(--jingga)","Rp 6,9 M"],["Pedagang DeFi",650,150,9,"var(--tinta-2)","Rp 1,9 M"],
+  ["Mining dan validasi",880,300,5,"var(--tinta)","Rp 2,6 M"],["Staking dan airdrop",400,540,10,"var(--darat-garis)","Rp 4,1 M"],
+  ["Pihak berelasi",800,545,6,"var(--hijau)","Rp 3,8 M"],["Kurang pungut bursa",610,360,7,"var(--magenta)","Rp 0,7 M"]];
+  let z=11;const acak=()=>(z=(z*16807)%2147483647)/2147483647;
+  S.forEach(([n,cx,cy,k,w,v],si)=>{el("circle",{class:"segmen",cx,cy,r:44+k*5.2},L);
+    for(let i=0;i<k;i++){const a=i*2.4,d=Math.sqrt(i)*21,r=i?5+acak()*9:17;
+      const c=el("circle",{class:"wp"+(si===0&&i===0?" buka":""),cx:cx+d*Math.cos(a),cy:cy+d*Math.sin(a),r,stroke:w,style:`transition-delay:${si*70+i*28}ms`},L);
+      if(si===0&&i===0){c.dataset.buka="wp";c.setAttribute("tabindex",0);el("title",{},c).textContent="Buka SIM-0042"}}
+    el("text",{class:"nama-segmen",x:cx,y:cy-54-k*5.2,"text-anchor":"middle"},L).textContent=n;
+    el("text",{class:"nilai-segmen",x:cx,y:cy-38-k*5.2,"text-anchor":"middle"},L).textContent=k+" wajib pajak, "+v});
+  el("text",{class:"nilai-segmen",x:300,y:215-25,"text-anchor":"middle",style:"fill:var(--magenta);font-style:normal;font-weight:600"},L).textContent="SIM-0042";
+  $("#kategori").innerHTML=S.slice().sort((a,b)=>parseFloat(b[5].slice(3).replace(",","."))-parseFloat(a[5].slice(3).replace(",","."))).map(x=>`<div class="baris" style="grid-template-columns:128px 1fr 64px"><span>${x[0]}</span><span class="jalur"><b data-w="${parseFloat(x[5].slice(3).replace(",","."))/6.9*100}" style="background:${x[4]}"></b></span><output>${x[5]}</output></div>`).join("");
+  setTimeout(()=>$$("#muka0 [data-w]").forEach(b=>b.style.width=b.dataset.w+"%"),400)})();
+
+$("#b-tema").onclick=e=>{const m=document.documentElement.dataset.tema==="malam";document.documentElement.dataset.tema=m?"":"malam";e.target.textContent=m?"Mode malam":"Mode siang"};
+
+objek("wp",true);lapis(0);
+</script>
+</body>
+</html>
