@@ -1,61 +1,52 @@
-# Sistem desain: peta arus
+# Sistem desain
 
-Acuan visual: `web/contoh-desain.html`.
+Acuan hidup: `web/index.html`. Versi lama ada di `web/contoh-desain.html` sebagai arsip.
 
-## Gagasan
+## Acuan yang dipakai
 
-Aliran dana digambar seperti arus pada peta laut. Subjek di pusat, cincin kontur menandai jumlah lompatan,
-entitas adalah "pulau", dan dana mengalir sebagai arus yang lebarnya sebanding dengan nilai.
-Satu ruang kerja yang sama dipakai di tiga kedalaman; berpindah lapis berarti menyelam, bukan pindah halaman.
-
-| Kedalaman | Yang tampil di atas peta |
+| Sumber | Yang diambil |
 |---|---|
-| Ringkasan | lembar ringkasan di kiri; peta mengecil sebagai konteks |
-| Analisis | peta penuh, pemeriksa di kanan (Profil, Gugus, Pola), garis waktu di bawah |
-| Forensik | buku bukti naik dari bawah: tabel transaksi dan panel model |
+| Chainalysis Reactor, Elliptic, TRM Forensics | Bentuk produk: kanvas investigasi di tengah, panel pemeriksa di kanan, kasus sebagai unit kerja, label entitas dengan tingkat keyakinan |
+| Elliptic | Dasar terang abu netral; skor dan keyakinan sebagai angka berlabel, bukan warna saja |
+| Cambridge Intelligence, graph visualization UX | Warna sedikit dan bermakna; aksen hitam untuk keadaan terpilih; ikon di simpul agar tidak bergantung warna; tooltip untuk rincian; legenda berlatar sama dengan kanvas; label dipotong cerdas; kombo yang bisa dibuka dan dilipat; linimasa dengan waktu tak linear; navigasi keyboard |
+| Cambridge Intelligence, blockchain analysis | Tata letak berurutan untuk rantai transaksi dan tata letak jaringan untuk keterhubungan; ukuran simpul dan tebal garis mengikuti nilai; glyph cincin untuk porsi; graf dan linimasa saling terhubung; filter nilai dengan penggeser; urungkan dan ulangi; animasi halus saat tata letak berubah; ekspor gambar |
 
-Tali duga di tepi kiri menunjukkan kedalaman saat ini. Kode rujukan (`F-01`) pada setiap angka membawa
-pengguna langsung ke baris buktinya di Forensik.
+## Token
 
-## Aturan tipografi
+| Peran | Nilai |
+|---|---|
+| Kanvas | `#F4F5F7` dengan grid titik |
+| Panel | `#FFFFFF`, garis `#DCDFE4` |
+| Teks | `#1A1D21`, `#4F5761`, `#7F8792` |
+| Terpilih | hitam `#1A1D21` |
+| Bursa | `#0072B2` |
+| Penampung peretasan atau risiko | `#D55E00` |
+| Penerima berulang | `#B5568F` |
+| Tak berlabel | `#6B7480` |
 
-- Archivo untuk antarmuka (lebar huruf dipersempit di tabel, dilebarkan di judul); DM Mono hanya untuk hash, alamat, kode rujukan.
-- Mengikuti kebiasaan peta laut: nama entitas tegak, nilai arus dana miring.
+Warna entitas dari palet Okabe-Ito yang aman untuk buta warna. Setiap jenis entitas juga punya ikon.
 
-## Warna
+Huruf: Schibsted Grotesk untuk antarmuka, Red Hat Mono hanya untuk alamat dan txid. Keduanya berlisensi OFL dan disimpan di `web/fonts` agar tidak bergantung jaringan.
 
-| Peran | Siang | Malam |
+## Struktur
+
+| Modul | Untuk siapa | Isi |
 |---|---|---|
-| Air (latar peta) | `#E3EEF0` | `#071A24` |
-| Kontur | `#A3C2CA` | `#1F4758` |
-| Laut dalam (palang, subjek) | `#0C2A3B` | `#03111A` |
-| Daratan (entitas) | `#F6ECC6` | `#34311C` |
-| Magenta (anotasi, pilihan, risiko) | `#B4126E` | `#F272B8` |
-| Hijau (bursa berizin, keyakinan tinggi) | `#1C7A5A` | `#62D3A8` |
-| Jingga (bursa luar negeri, keyakinan sedang) | `#C2570C` | `#F4A75C` |
+| Ringkasan kasus | Pimpinan | Judul berisi angka, diagram arus, indikasi dengan tombol "Tunjukkan di graf", kegunaan per proses bisnis, fakta, sumber |
+| Penelusuran | Pemeriksa dan analis | Graf, panel pemeriksa, linimasa |
+| Transaksi | Analis | Tabel dengan saringan dan urutan; klik baris menyorot di graf |
+| Pasar dan penerimaan | Pimpinan dan perumus kebijakan | Nilai transaksi OJK dan PPh 22 DJP |
+| Pengaturan pajak | Semua | Tarif per jenis pajak dan masa berlaku |
 
-Magenta dipakai seperti pada peta laut: hanya untuk catatan dan peringatan.
+## Interaksi graf
 
-## Bentuk entitas
+- Klik simpul atau garis: rincian di panel kanan. Klik dua kali kelompok: buka atau lipat.
+- Arahkan kursor: tetangga disorot, sisanya diredupkan; tooltip berisi nilai, waktu, txid.
+- Seret kanvas untuk menggeser, roda untuk memperbesar, tombol Pas untuk menyesuaikan.
+- Seret di linimasa untuk membatasi waktu; garis di luar rentang diredupkan.
+- `/` mencari, `Ctrl Z` mengurungkan, `Ctrl Shift Z` mengulangi, `Esc` membersihkan pilihan.
 
-Persegi = bursa; belah ketupat = protokol (DEX, bridge, staking); lingkaran = dompet; segitiga = risiko.
+## Yang dihindari
 
-## Grafik
-
-Peta arus radial; susunan potensi per skenario; pasang surut saldo; sidik jam 24 jam (polar);
-corong agregasi setoran; sebaran skor anomali; andil fitur per transaksi.
-
-## Gerak
-
-- Arus bergerak terus ke arah aliran dana; kecepatannya mengikuti nilai.
-- Menyelam antar lapis: peta bergeser dan berskala, lembar masuk dari tepi (0,7 detik, satu kurva).
-- Garis waktu dapat diputar ulang; arus muncul sesuai bulan pertama aktif.
-- Mengubah tarif di Pengaturan pajak langsung menggerakkan batang dan angka di Ringkasan.
-- `prefers-reduced-motion` dihormati.
-
-## Objek analisis dan kedalaman Populasi
-
-- Pemilih "Objek analisis" di palang atas selalu menyebut apa yang sedang dibuka: populasi, wajib pajak (gugus), perantara, aliran, alamat, atau aset. Lihat `ANALISIS.md`.
-- Baris pertama setiap lembar ringkasan mengulang jenis objek dan cakupannya.
-- Kedalaman keempat, Populasi, berada di atas Ringkasan: tiap pulau satu wajib pajak, dikelompokkan menurut sumber potensi terbesarnya. Mengklik pulau berarti menyelam ke wajib pajak itu.
-- Mengganti objek menggambar ulang peta dengan pusat yang baru; lembar ringkasan, pemeriksa, dan buku bukti ikut berganti.
+Gradien dekoratif, bayangan tebal, label huruf kapital, teks pemanis, istilah buatan sendiri.
+Istilah mengikuti DJP dan industri: alamat, kelompok alamat, penerima, transaksi, indikasi, keyakinan.
