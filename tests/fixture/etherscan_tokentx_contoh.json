@@ -1,0 +1,8 @@
+{
+  "catatan": "Contoh SINTETIS berbentuk respons Etherscan V2 module=account&action=tokentx. Alamat dan hash fiktif.",
+  "status": "1",
+  "message": "OK",
+  "result": [
+    {"blockNumber": "19000001", "timeStamp": "1705288329", "hash": "0xaaaa000000000000000000000000000000000000000000000000000000000001", "from": "0x1111111111111111111111111111111111111111", "contractAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7", "to": "0xABCDEFabcdefABCDEFabcdefABCDEFabcdef0001", "value": "20000000000000", "tokenName": "Tether USD", "tokenSymbol": "USDT", "tokenDecimal": "6"}
+  ]
+}

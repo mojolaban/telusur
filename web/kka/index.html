@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Telusur KKA</title>
+<link rel="stylesheet" href="gaya.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<div class="kerangka">
+  <header class="atas">
+    <div class="merek">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 8.2l3.6 3.6" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span>Telusur KKA</span>
+    </div>
+    <div class="judul-berkas"><span id="nama-wp">Berkas baru</span> <span id="lencana-status" class="lencana" data-s="draf">Draf</span></div>
+    <p class="catatan-atas" id="catatan-simpan">Data hanya ada di peramban ini</p>
+    <div class="aksi-atas">
+      <button class="tombol" data-aksi="baru">Berkas baru</button>
+      <label class="tombol">Buka berkas<input type="file" accept=".json,application/json" data-aksi="buka" hidden></label>
+      <button class="tombol" data-aksi="contoh">Muat contoh sintetis</button>
+      <button class="tombol utama" data-aksi="simpan">Simpan berkas</button>
+    </div>
+  </header>
+
+  <nav class="kiri" aria-label="Tahapan KKA">
+    <ol id="langkah">
+      <li><button data-ke="penugasan"><b>1</b><span>Penugasan tim</span></button></li>
+      <li><button data-ke="profil"><b>2</b><span>Profil WP</span></button></li>
+      <li><button data-ke="kriteria"><b>3</b><span>Kriteria dan CRM</span></button></li>
+      <li><button data-ke="onchain"><b>4</b><span>Data on-chain</span></button></li>
+      <li><button data-ke="analisis"><b>5</b><span>Analisis dan potensi</span></button></li>
+      <li><button data-ke="usulan"><b>6</b><span>Ketertagihan dan usulan</span></button></li>
+      <li><button data-ke="kka"><b>7</b><span>Naskah KKA</span></button></li>
+      <li><button data-ke="persetujuan"><b>8</b><span>Persetujuan dan keluaran</span></button></li>
+    </ol>
+    <div class="bawah">
+      <label class="centang"><input type="checkbox" id="simpan-otomatis"> Simpan draf otomatis di peramban ini</label>
+      <p>Tidak ada data yang dikirim ke server. Pengambilan on-chain hanya mengirim alamat publik ke penyedia yang Anda pilih.</p>
+      <p><a href="../">Telusur penelusuran</a><br><a href="https://github.com/mojolaban/telusur">Kode sumber</a></p>
+    </div>
+  </nav>
+
+  <main id="utama">
+    <!-- 1 -->
+    <section class="halaman" id="h-penugasan">
+      <div class="isi">
+        <div id="sambutan" class="panel blok sambutan" hidden>
+          <h2>Mulai menyusun KKA</h2>
+          <p>Isi tahap demi tahap, atau buka berkas .json yang pernah disimpan. Untuk mencoba alurnya, muat contoh sintetis: wajib pajak, alamat, dan transaksinya fiktif.</p>
+          <div class="baris-tombol"><button class="tombol utama" data-aksi="contoh">Muat contoh sintetis</button><button class="tombol" data-aksi="tutup-sambutan">Mulai dari nol</button><span id="draf-lalu"></span></div>
+        </div>
+        <h1>Penugasan tim analis</h1>
+        <p class="lead">Awal alur KKA: siapa yang mengusulkan kasus, unit mana yang memproses, dan siapa anggota tim analis yang menyusun serta menyetujui.</p>
+        <div class="panel blok">
+          <h2>Asal usulan</h2>
+          <div class="kisi">
+            <label>Diusulkan oleh<select data-ikat="penugasan.sumber">
+              <option value="">Pilih</option>
+              <option>KPDJP Dit. P2, Subdit Teknik dan Pengendalian Pemeriksaan</option>
+              <option>KPDJP Dit. P2, Subdit Pemeriksaan Transaksi Khusus</option>
+              <option>KPDJP Dit. P2, Subdit Perencanaan Pemeriksaan</option>
+              <option>KPDJP Dit. P2, Subdit Kerja Sama dan Dukungan Pemeriksaan</option>
+              <option>Kanwil DJP, Bidang PPIP</option>
+              <option>KPP, Kepala Kantor</option>
+            </select></label>
+            <label>Nomor nota dinas atau surat tugas<input data-ikat="penugasan.nomor"></label>
+            <label>Tanggal<input type="date" data-ikat="penugasan.tanggal"></label>
+            <label>Unit Eselon II pengusul<input data-ikat="penugasan.unit_es2" placeholder="Direktorat Pemeriksaan dan Penilaian"></label>
+            <label>Unit Eselon III pengusul<input data-ikat="penugasan.unit_es3" placeholder="Subdirektorat Pemeriksaan Transaksi Khusus"></label>
+          </div>
+        </div>
+        <div class="panel blok">
+          <h2>Tim analis dan pejabat</h2>
+          <p class="bantu">Di KPDJP tim biasanya kepala seksi dan pelaksana; di Kanwil dan KPP dapat melibatkan FPP klaster dan AR. Nama di sini dipakai di lembar tanda tangan.</p>
+          <div class="tabel-sunting" data-tabel="penugasan.tim" data-kolom="tim"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="halaman" id="h-profil">
+      <div class="isi">
+        <h1>Profil wajib pajak</h1>
+        <p class="lead">Bagian I KKA. Data internal diketik atau diimpor dari CSV hasil unduhan Portal P2, SPT, dan Lampiran 3A/3B. Semuanya tetap di peramban ini.</p>
+        <div class="panel blok">
+          <h2>A. Identitas wajib pajak</h2>
+          <div class="kisi">
+            <label>Nama<input data-ikat="profil.identitas.nama"></label>
+            <label>NPWP<input data-ikat="profil.identitas.npwp" class="kode"></label>
+            <label class="lebar">Alamat<input data-ikat="profil.identitas.alamat"></label>
+            <label>KLU<input data-ikat="profil.identitas.klu"></label>
+            <label>Jenis WP<select data-ikat="profil.identitas.jenis_wp"><option value="">Pilih</option><option>Badan</option><option>Orang Pribadi</option><option>BUT</option></select></label>
+            <label>Grup usaha<input data-ikat="profil.identitas.grup" placeholder="rujukan Portal P2 atau isian bebas"></label>
+            <label>Sektor<input data-ikat="profil.identitas.sektor"></label>
+          </div>
+        </div>
+        <div class="panel blok">
+          <h2>B. Detail usulan pemeriksaan</h2>
+          <p class="bantu">Mengikuti form usulan pemeriksaan.</p>
+          <div class="kisi">
+            <label class="lebar">Tujuan<input data-ikat="profil.usulan.tujuan" placeholder="mis. Pemeriksaan untuk menguji kepatuhan"></label>
+            <label class="lebar">Kriteria<input data-ikat="profil.usulan.kriteria" placeholder="mis. Pemeriksaan khusus berbasis analisis risiko"></label>
+            <label class="lebar">Ruang lingkup<input data-ikat="profil.usulan.ruang_lingkup"></label>
+            <label>Jenis pajak<input data-ikat="profil.usulan.jenis_pajak" placeholder="PPh Badan, PPh Pasal 26"></label>
+            <label>Masa/tahun pajak awal<input data-ikat="profil.usulan.masa_awal" placeholder="01/2024"></label>
+            <label>Masa/tahun pajak akhir<input data-ikat="profil.usulan.masa_akhir" placeholder="12/2025"></label>
+            <label>Pemeriksaan komprehensif<select data-ikat="profil.usulan.komprehensif"><option value="">Pilih</option><option>Memenuhi</option><option>Tidak memenuhi</option></select></label>
+          </div>
+        </div>
+        <div class="panel blok">
+          <h2>C. Penanggung pajak (Lampiran V SPT)</h2>
+          <h3>Daftar pengurus</h3>
+          <div class="tabel-sunting" data-tabel="profil.pengurus" data-kolom="pengurus"></div>
+          <label class="sumber-isian">Sumber<input data-ikat="profil.sumber_pengurus"></label>
+          <h3>Daftar pemegang saham</h3>
+          <div class="tabel-sunting" data-tabel="profil.pemegang_saham" data-kolom="saham"></div>
+          <label class="sumber-isian">Sumber<input data-ikat="profil.sumber_saham"></label>
+        </div>
+        <div class="panel blok">
+          <h2>D. Pihak terafiliasi (Lampiran 3A/3B SPT)</h2>
+          <div class="tabel-sunting" data-tabel="profil.afiliasi" data-kolom="afiliasi"></div>
+          <h3>Transaksi dengan pihak afiliasi</h3>
+          <div class="tabel-sunting" data-tabel="profil.transaksi_afiliasi" data-kolom="transaksi"></div>
+          <label class="sumber-isian">Sumber<input data-ikat="profil.sumber_afiliasi"></label>
+        </div>
+        <div class="panel blok">
+          <h2>E. Kegiatan usaha</h2>
+          <textarea data-ikat="profil.kegiatan_usaha" rows="5"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="halaman" id="h-kriteria">
+      <div class="isi">
+        <h1>Kriteria penentuan wajib pajak</h1>
+        <p class="lead">Bagian II.A KKA: hasil CRM dan penelitian awal. Hasil olah data on-chain dari tahap 4 dan 5 otomatis ditambahkan ke variabel lainnya di naskah.</p>
+        <div class="panel blok" data-crm="kriteria.crm_p2">
+          <h2>1. CRM Pemeriksaan dan Pengawasan</h2>
+          <div class="kisi">
+            <label>Periode<input data-ikat="kriteria.crm_p2.periode"></label>
+            <label>Tahun data<input data-ikat="kriteria.crm_p2.tahun"></label>
+            <label class="lebar">Rekomendasi treatment atau proses bisnis relevan<input data-ikat="kriteria.crm_p2.rekomendasi"></label>
+            <label>General risk<input data-ikat="kriteria.crm_p2.risiko"></label>
+          </div>
+          <h3>Prediktor</h3>
+          <div class="tabel-sunting" data-tabel="kriteria.crm_p2.prediktor" data-kolom="prediktor"></div>
+          <label class="lebar-penuh">Penelitian<textarea data-ikat="kriteria.crm_p2.penelitian" rows="4"></textarea></label>
+        </div>
+        <div class="panel blok">
+          <h2>2. CRM Transfer Pricing</h2>
+          <div class="kisi">
+            <label>Periode<input data-ikat="kriteria.crm_tp.periode"></label>
+            <label>Tahun data<input data-ikat="kriteria.crm_tp.tahun"></label>
+            <label class="lebar">Rekomendasi treatment atau proses bisnis relevan<input data-ikat="kriteria.crm_tp.rekomendasi"></label>
+            <label>Specific risk<input data-ikat="kriteria.crm_tp.risiko"></label>
+          </div>
+          <h3>Prediktor</h3>
+          <div class="tabel-sunting" data-tabel="kriteria.crm_tp.prediktor" data-kolom="prediktor"></div>
+          <label class="lebar-penuh">Penelitian<textarea data-ikat="kriteria.crm_tp.penelitian" rows="4"></textarea></label>
+        </div>
+        <div class="panel blok">
+          <h2>3. Variabel lainnya</h2>
+          <textarea data-ikat="kriteria.variabel_lain" rows="4" placeholder="mis. data ILAP, hasil pertukaran informasi, laporan OJK, berita"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="halaman" id="h-onchain">
+      <div class="isi">
+        <h1>Data on-chain dan pembanding</h1>
+        <p class="lead">Data eksternal: alamat yang diatribusikan ke wajib pajak dan grupnya, transfer dari penjelajah blok, klaim pinjaman menurut perjanjian atau Local File, serta kurs pajak.</p>
+        <div class="panel blok">
+          <h2>Register atribusi alamat</h2>
+          <p class="bantu">Hanya alamat bertingkat terkonfirmasi atau mungkin yang dipakai dalam uji. Catat dasar atribusinya, misalnya proof of reserves, laporan tahunan, label penjelajah, atau jawaban wajib pajak.</p>
+          <div class="tabel-sunting" data-tabel="onchain.atribusi" data-kolom="atribusi"></div>
+        </div>
+        <div class="panel blok">
+          <h2>Klaim pinjaman wajib pajak</h2>
+          <div class="kisi">
+            <label>Aset<input data-ikat="onchain.jadwal.aset" placeholder="USDT"></label>
+            <label>Pokok (unit aset)<input data-ikat="onchain.jadwal.pokok" data-jenis="angka" inputmode="decimal"></label>
+            <label>Tanggal pencairan<input type="date" data-ikat="onchain.jadwal.tanggal_cair"></label>
+            <label>Jatuh tempo pokok<input type="date" data-ikat="onchain.jadwal.jatuh_tempo"></label>
+            <label>Bunga per tahun (%)<input data-ikat="onchain.jadwal.bunga_per_tahun" data-jenis="persen" inputmode="decimal"></label>
+            <label>Pembayaran bunga<select data-ikat="onchain.jadwal.pembayaran_per_tahun" data-jenis="angka"><option value="12">bulanan</option><option value="4">triwulanan</option><option value="2">semesteran</option><option value="1">tahunan</option></select></label>
+            <label class="lebar">Sumber klaim<input data-ikat="onchain.jadwal.sumber" placeholder="mis. perjanjian pinjaman 10 Januari 2024 dan Local File 2024"></label>
+          </div>
+        </div>
+        <div class="panel blok">
+          <h2>Transfer</h2>
+          <p class="bantu">Impor CSV dari ekspor Etherscan, Tronscan, atau templat Telusur (kolom tx, waktu, dari, ke, aset, jumlah, jaringan). Beberapa berkas boleh diimpor; duplikat dibuang.</p>
+          <div class="baris-tombol">
+            <label class="tombol utama">Impor CSV transfer<input type="file" accept=".csv,text/csv" multiple data-aksi="impor-transfer" hidden></label>
+            <button class="tombol" data-aksi="templat" data-kolom="transfer">Unduh templat</button>
+            <button class="tombol" data-aksi="hapus-transfer">Hapus semua transfer</button>
+          </div>
+          <details class="ambil">
+            <summary>Ambil langsung dari penyedia data publik</summary>
+            <p class="bantu">Mengambil transfer USDT untuk setiap alamat entitas di register. Yang dikirim ke penyedia hanya alamat publik. Kunci API disimpan di memori halaman saja dan tidak masuk ke berkas.</p>
+            <div class="kisi">
+              <label>Penyedia<select id="penyedia"><option value="tron">TronGrid (TRON, USDT TRC-20)</option><option value="ethereum">Etherscan V2 (Ethereum, USDT ERC-20)</option></select></label>
+              <label>Kunci API<input id="kunci-api" type="password" autocomplete="off" placeholder="opsional untuk TronGrid"></label>
+              <label>Dari tanggal<input id="ambil-mulai" type="date"></label>
+              <label>Sampai tanggal<input id="ambil-sampai" type="date"></label>
+            </div>
+            <div class="baris-tombol"><button class="tombol utama" data-aksi="ambil">Ambil transfer</button><span id="kabar-ambil" class="redup"></span></div>
+          </details>
+          <div id="daftar-transfer"></div>
+        </div>
+        <div class="dua-kolom-isian">
+          <div class="panel blok">
+            <h2>Kurs pajak</h2>
+            <p class="bantu">Kurs menurut Keputusan Menteri Keuangan yang berlaku mingguan. Isi tanggal mulai berlaku dan nilai Rp per USD. Stablecoin USD dihitung 1:1.</p>
+            <div class="tabel-sunting" data-tabel="onchain.kurs" data-kolom="kurs"></div>
+          </div>
+          <div class="panel blok">
+            <h2>Data SPT pembanding</h2>
+            <p class="bantu">Biaya bunga yang dibebankan dan PPh Pasal 26 yang dilaporkan per tahun. Bila kosong, koreksi memakai bunga akrual menurut klaim pinjaman.</p>
+            <div class="tabel-sunting" data-tabel="onchain.spt" data-kolom="spt"></div>
+          </div>
+        </div>
+        <div class="panel blok">
+          <h2>Peristiwa pasar</h2>
+          <p class="bantu">Tanggal ketika pasar tertekan. Dana grup yang masuk di sekitar tanggal ini dibaca sebagai indikasi dukungan implisit.</p>
+          <div class="tabel-sunting" data-tabel="onchain.peristiwa_pasar" data-kolom="peristiwa"></div>
+        </div>
+        <details class="panel blok">
+          <summary><b>Parameter uji</b> <span class="redup">nilai bawaan cocok untuk kebanyakan kasus</span></summary>
+          <div class="kisi">
+            <label>Tanggal uji<input type="date" data-ikat="onchain.tanggal_uji"></label>
+            <label>Toleransi hari<input data-ikat="onchain.parameter.toleransiHari" data-jenis="angka" placeholder="5"></label>
+            <label>Toleransi jumlah (%)<input data-ikat="onchain.parameter.toleransiJumlah" data-jenis="persen" placeholder="1"></label>
+            <label>Jendela putar balik (hari)<input data-ikat="onchain.parameter.jendelaPutarBalik" data-jenis="angka" placeholder="14"></label>
+            <label>Jendela sumber dana (hari)<input data-ikat="onchain.parameter.jendelaSumberDana" data-jenis="angka" placeholder="3"></label>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="halaman" id="h-analisis">
+      <div class="isi">
+        <h1 id="judul-analisis">Analisis</h1>
+        <p class="lead" id="lead-analisis">Hasil uji perilaku pinjaman afiliasi terhadap unsur Pasal 13 ayat (4) PMK 172/2023. Seluruhnya indikasi yang perlu dikonfirmasi dengan dokumen wajib pajak.</p>
+        <div id="hasil-kosong" class="panel blok kosong-besar" hidden></div>
+        <div id="hasil-isi">
+          <div class="panel blok">
+            <h2>Linimasa klaim dan aliran on-chain</h2>
+            <div id="linimasa"></div>
+          </div>
+          <div class="dua">
+            <div class="panel blok"><h2>Indikasi per unsur</h2><ol class="temuan" id="daftar-indikasi"></ol></div>
+            <div class="tumpuk">
+              <div class="panel blok"><h2>Ringkasan</h2><dl class="fakta" id="fakta"></dl></div>
+              <div class="panel blok"><h2>Potensi koreksi</h2><div id="potensi"></div></div>
+            </div>
+          </div>
+          <div class="panel blok"><h2>Uji jadwal angsuran</h2><div id="tabel-jadwal" class="gulir"></div></div>
+        </div>
+        <div class="panel blok">
+          <div class="kepala-panel"><h2>Variabel usulan pemeriksaan</h2>
+            <div class="baris-tombol"><button class="tombol utama" data-aksi="isi-otomatis">Isi dari hasil uji</button><button class="tombol" data-aksi="urungkan-isi" hidden>Urungkan</button></div></div>
+          <p class="bantu">Bagian II.B KKA, satu blok per jenis pajak. Tombol isi dari hasil uji menulis ulang baris PPh Badan dan PPh Pasal 26; baris lain tidak disentuh. Potensi koreksi diisi dalam rupiah pajak.</p>
+          <div id="editor-jenis"></div>
+          <button class="tombol" data-aksi="tambah-jenis">Tambah jenis pajak</button>
+          <div class="kisi tiga">
+            <label>Bobot kolektabilitas tinggi<input data-ikat="analisis.bobot.tinggi" data-jenis="angka"></label>
+            <label>Bobot sedang<input data-ikat="analisis.bobot.sedang" data-jenis="angka"></label>
+            <label>Bobot rendah<input data-ikat="analisis.bobot.rendah" data-jenis="angka"></label>
+          </div>
+          <label class="lebar-penuh">Penjelasan potensi koreksi<textarea data-ikat="analisis.penjelasan_potensi" rows="4"></textarea></label>
+          <label class="lebar-penuh">Indikator kualitatif<textarea data-ikat="analisis.kualitatif" rows="3"></textarea></label>
+          <label class="lebar-penuh">Atensi pemeriksaan lainnya, termasuk riwayat pengawasan dan pemeriksaan<textarea data-ikat="analisis.atensi_lain" rows="3"></textarea></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="halaman" id="h-usulan">
+      <div class="isi">
+        <h1>Ketertagihan, kesimpulan, dan usulan</h1>
+        <p class="lead">Bagian III dan IV KKA.</p>
+        <div class="panel blok">
+          <h2>III. Ketertagihan</h2>
+          <div class="kisi">
+            <label>Status WP<input data-ikat="ketertagihan.status" placeholder="aktif, PKP, dsb."></label>
+            <label>Tunggakan pajak<input data-ikat="ketertagihan.tunggakan"></label>
+            <label class="lebar">Aset yang diketahui<input data-ikat="ketertagihan.aset" placeholder="termasuk aset kripto di alamat entitas yang terkonfirmasi"></label>
+          </div>
+          <label class="lebar-penuh">Analisis ketertagihan<textarea data-ikat="ketertagihan.analisis" rows="4"></textarea></label>
+        </div>
+        <div class="panel blok">
+          <div class="kepala-panel"><h2>IV.A Kesimpulan</h2><button class="tombol" data-aksi="draf-kesimpulan">Susun draf dari isian</button></div>
+          <textarea data-ikat="kesimpulan" rows="7"></textarea>
+        </div>
+        <div class="panel blok">
+          <h2>IV.B Usulan</h2>
+          <div class="kisi">
+            <label>Tahun pajak<input data-ikat="usulan.tahun" placeholder="2024, 2025"></label>
+            <label>Usulan<select data-ikat="usulan.usulan"><option value="">Pilih</option><option>Diusulkan pemeriksaan</option><option>Diusulkan pengawasan</option><option>Tidak diusulkan</option></select></label>
+            <label>Pemeriksaan grup<select data-ikat="usulan.grup"><option value="">Pilih</option><option>Ya</option><option>Tidak</option></select></label>
+            <label>Potensi pengujian PKKU<select data-ikat="usulan.pkku"><option value="">Pilih</option><option>Ya</option><option>Tidak</option></select></label>
+            <label class="lebar">UP2 tujuan<input data-ikat="usulan.up2"></label>
+          </div>
+          <p class="bantu" id="saran-pkku"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="halaman" id="h-kka">
+      <div class="isi lebar-kka">
+        <div class="kepala-panel cetak-sembunyi">
+          <div><h1>Naskah KKA</h1><p class="lead">Disusun otomatis dari seluruh isian. Ubah isinya di tahap sebelumnya.</p></div>
+          <div class="baris-tombol">
+            <button class="tombol utama" data-aksi="cetak">Cetak atau simpan PDF</button>
+            <button class="tombol" data-aksi="unduh-doc">Unduh Word (.doc)</button>
+            <button class="tombol" data-aksi="unduh-indikasi">Unduh indikasi (.csv)</button>
+          </div>
+        </div>
+        <p class="peringatan cetak-sembunyi" id="peringatan-kka" hidden></p>
+        <article class="lembar" id="lembar"></article>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="halaman" id="h-persetujuan">
+      <div class="isi">
+        <h1>Persetujuan dan keluaran</h1>
+        <p class="lead">Tim analis memaraf, atasan langsung menyetujui atau mengembalikan, pejabat administrator mengetahui. Paraf terikat pada sidik isi: bila isian berubah setelah diparaf, paraf itu kedaluwarsa dan perlu diulang.</p>
+        <p class="peringatan">Paraf di sini adalah catatan alur kerja di dalam berkas, bukan tanda tangan elektronik. Penandatanganan resmi tetap melalui sistem DJP.</p>
+        <div class="panel blok">
+          <div class="kepala-panel"><h2>Alur</h2><p class="kode redup" id="sidik-kini"></p></div>
+          <ol class="alur" id="alur"></ol>
+          <label class="lebar-penuh">Catatan untuk tindakan berikutnya<textarea id="catatan-tindakan" rows="2" placeholder="wajib diisi bila mengembalikan"></textarea></label>
+        </div>
+        <div class="panel blok">
+          <h2>Riwayat</h2>
+          <div id="riwayat" class="gulir"></div>
+        </div>
+        <div class="panel blok" id="keluaran">
+          <h2>Keluaran usul pemeriksaan</h2>
+          <p class="bantu" id="keluaran-status"></p>
+          <div class="baris-tombol">
+            <label class="pilihan"><input type="radio" name="keluaran" value="DSPP kolaboratif" checked> DSPP kolaboratif</label>
+            <label class="pilihan"><input type="radio" name="keluaran" value="Relevant Business Process (RBP)"> Relevant Business Process (RBP)</label>
+          </div>
+          <div class="baris-tombol"><button class="tombol utama" data-aksi="unduh-usulan">Unduh baris usulan (.csv)</button><button class="tombol" data-aksi="simpan">Simpan berkas final (.json)</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="pesan" role="status" aria-live="polite"></div>
+</body>
+</html>

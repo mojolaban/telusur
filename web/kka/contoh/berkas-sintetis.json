@@ -1,0 +1,432 @@
+{
+ "format": "telusur-kka",
+ "versi": 1,
+ "dibuat": "2026-12-02T00:00:00Z",
+ "catatan": "CONTOH SINTETIS. Seluruh wajib pajak, orang, alamat, hash, kurs, dan angka SPT fiktif. Kurs bukan kurs KMK.",
+ "penugasan": {
+  "sumber": "KPDJP Dit. P2, Subdit Pemeriksaan Transaksi Khusus",
+  "nomor": "ND-CONTOH/PJ.04/2026",
+  "tanggal": "2026-12-02",
+  "unit_es2": "Direktorat Pemeriksaan dan Penilaian",
+  "unit_es3": "Subdirektorat Pemeriksaan Transaksi Khusus",
+  "tim": [
+   {
+    "peran": "analis1",
+    "nama": "Analis Contoh Satu",
+    "nip": "000000000000000001",
+    "jabatan": "Pelaksana"
+   },
+   {
+    "peran": "analis2",
+    "nama": "Analis Contoh Dua",
+    "nip": "000000000000000002",
+    "jabatan": "Pelaksana"
+   },
+   {
+    "peran": "atasan",
+    "nama": "Kepala Seksi Contoh",
+    "nip": "000000000000000003",
+    "jabatan": "Kepala Seksi Transfer Pricing dan Transaksi Khusus Lainnya"
+   },
+   {
+    "peran": "administrator",
+    "nama": "Kepala Subdirektorat Contoh",
+    "nip": "000000000000000004",
+    "jabatan": "Kepala Subdirektorat"
+   }
+  ]
+ },
+ "profil": {
+  "identitas": {
+   "nama": "PT Nusantara Aset Digital (fiktif)",
+   "npwp": "0000000000000001",
+   "alamat": "Jl. Contoh No. 1, Jakarta Selatan",
+   "klu": "66199 (contoh)",
+   "jenis_wp": "Badan",
+   "grup": "Nusa Digital Group (fiktif)",
+   "sektor": "Aktivitas penunjang jasa keuangan"
+  },
+  "usulan": {
+   "tujuan": "Pemeriksaan untuk menguji kepatuhan pemenuhan kewajiban perpajakan",
+   "kriteria": "Pemeriksaan khusus berbasis analisis risiko transaksi afiliasi",
+   "ruang_lingkup": "Seluruh jenis pajak, fokus pinjaman afiliasi berdenominasi aset kripto",
+   "jenis_pajak": "PPh Badan, PPh Pasal 26",
+   "masa_awal": "01/2024",
+   "masa_akhir": "12/2025",
+   "komprehensif": "Memenuhi"
+  },
+  "pengurus": [
+   {
+    "nama": "Direktur Contoh (fiktif)",
+    "npwp": "0000000000000011",
+    "alamat": "Jakarta",
+    "keterangan": "Direktur Utama"
+   },
+   {
+    "nama": "Komisaris Contoh (fiktif)",
+    "npwp": "",
+    "alamat": "Singapura",
+    "keterangan": "Komisaris"
+   }
+  ],
+  "pemegang_saham": [
+   {
+    "nama": "Nusa Digital Holdings Ltd (fiktif)",
+    "npwp": "",
+    "alamat": "Singapura",
+    "modal": 95000000000,
+    "persen": 95
+   },
+   {
+    "nama": "Direktur Contoh (fiktif)",
+    "npwp": "0000000000000011",
+    "alamat": "Jakarta",
+    "modal": 5000000000,
+    "persen": 5
+   }
+  ],
+  "afiliasi": [
+   {
+    "nama": "Nusa Digital Holdings Ltd (fiktif)",
+    "alamat": "Singapura",
+    "tin": "SG-CONTOH-001",
+    "kegiatan": "Perusahaan induk dan treasuri grup",
+    "hubungan": "Pemegang saham 95%"
+   },
+   {
+    "nama": "Nusa Market Making Pte Ltd (fiktif)",
+    "alamat": "Singapura",
+    "tin": "SG-CONTOH-002",
+    "kegiatan": "Pembuat pasar",
+    "hubungan": "Dikendalikan induk yang sama"
+   }
+  ],
+  "transaksi_afiliasi": [
+   {
+    "mitra": "Nusa Digital Holdings Ltd (fiktif)",
+    "jenis": "Pinjaman (biaya bunga)",
+    "nilai": 38400000000,
+    "metode": "CUP (suku bunga pinjaman pembanding)"
+   },
+   {
+    "mitra": "Nusa Market Making Pte Ltd (fiktif)",
+    "jenis": "Jasa pembuat pasar",
+    "nilai": 12000000000,
+    "metode": "TNMM"
+   }
+  ],
+  "kegiatan_usaha": "Pedagang aset keuangan digital (PAKD) berizin OJK yang mengelola platform jual beli aset kripto untuk nasabah ritel di Indonesia. Likuiditas dan jasa pembuat pasar dipasok entitas grup di Singapura. Pada Januari 2024 wajib pajak menerima pinjaman 20.000.000 USDT dari induk dengan bunga 12% per tahun, dibayar triwulanan, pokok jatuh tempo Januari 2026.",
+  "sumber_pengurus": "Lampiran V SPT Tahunan PPh Badan 2024 (contoh)",
+  "sumber_saham": "Lampiran V SPT Tahunan PPh Badan 2024 (contoh)",
+  "sumber_afiliasi": "Lampiran 3A/3B SPT Tahunan PPh Badan 2024 (contoh)"
+ },
+ "kriteria": {
+  "crm_p2": {
+   "periode": "2026",
+   "tahun": "2024",
+   "rekomendasi": "Pemeriksaan",
+   "risiko": "Tinggi",
+   "prediktor": [
+    {
+     "nama": "Rasio biaya bunga terhadap peredaran usaha",
+     "nilai": "tinggi (contoh)"
+    },
+    {
+     "nama": "Rasio utang afiliasi terhadap ekuitas",
+     "nilai": "melebihi rata-rata sektor (contoh)"
+    }
+   ],
+   "penelitian": "Biaya bunga melonjak sejak 2024 seiring pinjaman USDT dari induk. Laba fiskal turun walau volume transaksi naik."
+  },
+  "crm_tp": {
+   "periode": "2026",
+   "tahun": "2024",
+   "rekomendasi": "Pemeriksaan TP",
+   "risiko": "Pinjaman afiliasi berdenominasi aset kripto",
+   "prediktor": [
+    {
+     "nama": "Transaksi afiliasi luar negeri",
+     "nilai": "Rp50,4 miliar (contoh)"
+    }
+   ],
+   "penelitian": "Local File menyatakan pinjaman wajar dengan CUP, tetapi tidak menguji perilaku pembayaran."
+  },
+  "variabel_lain": "Alamat entitas tercantum dalam laporan proof of reserves wajib pajak (contoh). Alamat treasuri grup diberi label oleh penjelajah blok publik (contoh)."
+ },
+ "onchain": {
+  "atribusi": [
+   {
+    "alamat": "T_SINT_ENTITAS_PANAS",
+    "peran": "entitas",
+    "tingkat": "terkonfirmasi",
+    "dasar": "alamat dalam proof of reserves bertanda tangan",
+    "jaringan": "tron"
+   },
+   {
+    "alamat": "T_SINT_ENTITAS_KUSTODI",
+    "peran": "entitas",
+    "tingkat": "terkonfirmasi",
+    "dasar": "pernyataan pengelola tempat penyimpanan",
+    "jaringan": "tron"
+   },
+   {
+    "alamat": "T_SINT_GRUP_TREASURI",
+    "peran": "grup",
+    "tingkat": "mungkin",
+    "dasar": "label penjelajah ditambah heuristik konsolidasi",
+    "jaringan": "tron"
+   },
+   {
+    "alamat": "T_SINT_GRUP_PEMBUAT_PASAR",
+    "peran": "grup",
+    "tingkat": "mungkin",
+    "dasar": "laporan tahunan grup ditambah pola transaksi",
+    "jaringan": "tron"
+   },
+   {
+    "alamat": "T_SINT_BURSA_LAIN_SETORAN",
+    "peran": "pihak_lain",
+    "tingkat": "mungkin",
+    "dasar": "alamat setoran bursa lain",
+    "jaringan": "tron"
+   }
+  ],
+  "transfer": [
+   {
+    "tx": "6fe9f09868832901f3a4f1351dd75e7df5634b0bfea3f789f95fe47d16825ee0",
+    "blok": 58137421,
+    "waktu": "2024-01-15T03:12:09Z",
+    "dari": "T_SINT_GRUP_TREASURI",
+    "ke": "T_SINT_ENTITAS_PANAS",
+    "aset": "USDT",
+    "jumlah": 20000000,
+    "jaringan": "tron"
+   },
+   {
+    "tx": "01a70cef4b95dd06e9e5b16a327747c43ae785b77495fd8fbea087db4e6daf64",
+    "blok": 58274842,
+    "waktu": "2024-01-19T08:40:51Z",
+    "dari": "T_SINT_ENTITAS_PANAS",
+    "ke": "T_SINT_GRUP_PEMBUAT_PASAR",
+    "aset": "USDT",
+    "jumlah": 6000000,
+    "jaringan": "tron"
+   },
+   {
+    "tx": "b83e0d3e50adb110fa707b500f62c1fcc73887a32b308733947c62f1fef27e4d",
+    "blok": 58412263,
+    "waktu": "2024-02-02T11:05:00Z",
+    "dari": "T_SINT_ENTITAS_PANAS",
+    "ke": "T_SINT_BURSA_LAIN_SETORAN",
+    "aset": "USDT",
+    "jumlah": 350000,
+    "jaringan": "tron"
+   },
+   {
+    "tx": "78d1361f5886fcaabdb054484fdccb75cdec780660b6411d99248b6510541534",
+    "blok": 58549684,
+    "waktu": "2024-04-15T02:00:13Z",
+    "dari": "T_SINT_ENTITAS_PANAS",
+    "ke": "T_SINT_GRUP_TREASURI",
+    "aset": "USDT",
+    "jumlah": 600000,
+    "jaringan": "tron"
+   },
+   {
+    "tx": "d39827899f15e754edec6953f4d114bd140ab7fa50f4c80c72059e7a281e25bb",
+    "blok": 58687105,
+    "waktu": "2024-07-16T05:22:40Z",
+    "dari": "T_SINT_ENTITAS_PANAS",
+    "ke": "T_SINT_GRUP_TREASURI",
+    "aset": "USDT",
+    "jumlah": 600000,
+    "jaringan": "tron"
+   },
+   {
+    "tx": "cd49b0521e7f851999301dcce5e847717e9b8b0aafb5b79f822f17f679bec4fa",
+    "blok": 58824526,
+    "waktu": "2024-08-05T09:31:02Z",
+    "dari": "T_SINT_GRUP_TREASURI",
+    "ke": "T_SINT_ENTITAS_KUSTODI",
+    "aset": "USDT",
+    "jumlah": 2500000,
+    "jaringan": "tron"
+   },
+   {
+    "tx": "ae86aa9f53e65aeabe9eb49a420104cf9ee0c1f3709a538c3a64e161c1c5e727",
+    "blok": 58961947,
+    "waktu": "2024-10-14T07:10:00Z",
+    "dari": "T_SINT_GRUP_TREASURI",
+    "ke": "T_SINT_ENTITAS_PANAS",
+    "aset": "USDT",
+    "jumlah": 600000,
+    "jaringan": "tron"
+   },
+   {
+    "tx": "22aa5e3d9a7a424e6b23c68759ce1704c627e8e515c0806a6ea41b48e8d8502b",
+    "blok": 59099368,
+    "waktu": "2024-10-15T07:45:31Z",
+    "dari": "T_SINT_ENTITAS_PANAS",
+    "ke": "T_SINT_GRUP_TREASURI",
+    "aset": "USDT",
+    "jumlah": 600000,
+    "jaringan": "tron"
+   },
+   {
+    "tx": "84f15f4cc7fb0c42bc1f6884063d90384641326719cc5f65343932a339ccd02c",
+    "blok": 59236789,
+    "waktu": "2024-11-20T10:00:00Z",
+    "dari": "T_SINT_BURSA_LAIN_SETORAN",
+    "ke": "T_SINT_ENTITAS_PANAS",
+    "aset": "USDT",
+    "jumlah": 410000,
+    "jaringan": "tron"
+   },
+   {
+    "tx": "16bba57b2d79c0d8df74975aa1f199e6df862b53444076ce0bff37b5f2ed71da",
+    "blok": 59374210,
+    "waktu": "2025-04-28T04:18:55Z",
+    "dari": "T_SINT_ENTITAS_PANAS",
+    "ke": "T_SINT_GRUP_TREASURI",
+    "aset": "USDT",
+    "jumlah": 1200000,
+    "jaringan": "tron"
+   },
+   {
+    "tx": "312ff356942f53aefe37158925cf4609397429e1d13bf17393c5c56054c782d4",
+    "blok": 59511631,
+    "waktu": "2025-07-15T03:03:03Z",
+    "dari": "T_SINT_ENTITAS_PANAS",
+    "ke": "T_SINT_GRUP_TREASURI",
+    "aset": "USDT",
+    "jumlah": 600000,
+    "jaringan": "tron"
+   },
+   {
+    "tx": "896a296e62e5f493c7ee67c67afb69e352ee1bb3b28964bf4f221e7dd204c93c",
+    "blok": 59649052,
+    "waktu": "2025-10-15T03:33:21Z",
+    "dari": "T_SINT_ENTITAS_PANAS",
+    "ke": "T_SINT_GRUP_TREASURI",
+    "aset": "USDT",
+    "jumlah": 600000,
+    "jaringan": "tron"
+   },
+   {
+    "tx": "d9c6cc7ba817183a93073a5f42780a3aa09db2e43ab84c58318e785a28128534",
+    "blok": 59786473,
+    "waktu": "2026-01-15T02:58:44Z",
+    "dari": "T_SINT_ENTITAS_PANAS",
+    "ke": "T_SINT_GRUP_TREASURI",
+    "aset": "USDT",
+    "jumlah": 600000,
+    "jaringan": "tron"
+   },
+   {
+    "tx": "2944bf047c7b2caca54b10407d549ef5a78462586ec75b1ec01864ba132d2a06",
+    "blok": 59923894,
+    "waktu": "2026-02-02T06:15:10Z",
+    "dari": "T_SINT_GRUP_TREASURI",
+    "ke": "T_SINT_ENTITAS_PANAS",
+    "aset": "USDT",
+    "jumlah": 3000000,
+    "jaringan": "tron"
+   }
+  ],
+  "jadwal": {
+   "aset": "USDT",
+   "pokok": 20000000,
+   "tanggal_cair": "2024-01-15",
+   "jatuh_tempo": "2026-01-15",
+   "bunga_per_tahun": 0.12,
+   "pembayaran_per_tahun": 4,
+   "sumber": "klaim dalam Local File dan perjanjian pinjaman (sintetis)"
+  },
+  "kurs": [
+   {
+    "mulai": "2024-01-01",
+    "kurs": 15500
+   },
+   {
+    "mulai": "2024-04-01",
+    "kurs": 15900
+   },
+   {
+    "mulai": "2024-07-01",
+    "kurs": 16300
+   },
+   {
+    "mulai": "2024-10-01",
+    "kurs": 15700
+   },
+   {
+    "mulai": "2025-01-01",
+    "kurs": 16200
+   },
+   {
+    "mulai": "2025-04-01",
+    "kurs": 16700
+   },
+   {
+    "mulai": "2025-07-01",
+    "kurs": 16300
+   },
+   {
+    "mulai": "2025-10-01",
+    "kurs": 16550
+   },
+   {
+    "mulai": "2026-01-01",
+    "kurs": 16700
+   }
+  ],
+  "spt": [
+   {
+    "tahun": "2024",
+    "biaya_bunga": 38400000000,
+    "pph26_bunga": 0
+   },
+   {
+    "tahun": "2025",
+    "biaya_bunga": 39000000000,
+    "pph26_bunga": 2000000000
+   }
+  ],
+  "peristiwa_pasar": [
+   {
+    "tanggal": "2024-08-05",
+    "uraian": "pasar aset kripto dan saham global jatuh tajam"
+   }
+  ],
+  "tanggal_uji": "",
+  "parameter": {}
+ },
+ "analisis": {
+  "jenis_pajak": [],
+  "bobot": {
+   "tinggi": 1,
+   "sedang": 0.6,
+   "rendah": 0.3
+  },
+  "penjelasan_potensi": "",
+  "kualitatif": "Struktur grup menempatkan likuiditas di luar negeri; wajib pajak tidak memiliki agunan atas pinjaman.",
+  "atensi_lain": "Belum pernah diperiksa untuk tahun 2024 dan 2025 (contoh)."
+ },
+ "ketertagihan": {
+  "status": "Aktif, PKP",
+  "tunggakan": "Tidak ada (contoh)",
+  "aset": "Aset kripto di alamat entitas terkonfirmasi; rekening bank operasional",
+  "analisis": "Wajib pajak masih beroperasi dan memegang aset kripto di alamat yang terkonfirmasi miliknya, sehingga ketertagihan dinilai sedang. Sebagian aset nasabah tidak dapat disita."
+ },
+ "kesimpulan": "",
+ "usulan": {
+  "tahun": "2024, 2025",
+  "usulan": "Diusulkan pemeriksaan",
+  "grup": "Ya",
+  "pkku": "Ya",
+  "up2": "KPP Penanaman Modal Asing (contoh)"
+ },
+ "persetujuan": {
+  "log": []
+ }
+}
