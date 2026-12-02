@@ -22,6 +22,11 @@ jobs:
       - run: pip install requests pyyaml pytest
       - name: Tes tanpa jaringan
         run: python -m pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tes JavaScript tanpa jaringan
+        run: npm test
       - name: Bangun data antarmuka
         run: python -m mesin.bangun ${{ inputs.ambil && '--ambil' || '' }}
       - name: Simpan hasil bila data diambil ulang

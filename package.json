@@ -1,0 +1,9 @@
+{
+  "name": "telusur",
+  "private": true,
+  "type": "module",
+  "description": "Telusur: alat bantu penelusuran aset kripto dan Kertas Kerja Analisis (KKA). Tanpa dependensi.",
+  "scripts": {
+    "test": "node --test tests/js/*.test.js"
+  }
+}

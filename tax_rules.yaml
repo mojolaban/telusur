@@ -112,6 +112,29 @@ aturan:
     dasar_hukum: tafsir atas PMK 50/2025
     status: perlu_cek
 
+  # Dipakai Telusur KKA (web/kka) untuk menaksir potensi koreksi pinjaman afiliasi.
+  - id: pph_badan
+    jenis_pajak: PPh Badan
+    peristiwa: penghasilan_kena_pajak_badan
+    tarif: 0.22
+    dasar_pengenaan: penghasilan_kena_pajak
+    catatan: tarif umum; fasilitas Pasal 31E dan tarif khusus tidak dihitung
+    berlaku_mulai: 2022-01-01
+    berlaku_sampai: null
+    dasar_hukum: Pasal 17 ayat (1) huruf b UU PPh s.t.d.t.d. UU 7/2021 (HPP)
+    status: terverifikasi
+
+  - id: pph26_bunga
+    jenis_pajak: PPh Pasal 26
+    peristiwa: bunga_atau_imbalan_ke_wajib_pajak_luar_negeri
+    tarif: 0.20
+    dasar_pengenaan: jumlah_bruto
+    catatan: tarif P3B dapat lebih rendah bila syarat SKD terpenuhi; isi PPh 26 cfm. SPT untuk pembanding
+    berlaku_mulai: 2009-01-01
+    berlaku_sampai: null
+    dasar_hukum: Pasal 26 ayat (1) huruf c UU PPh s.t.d.t.d. UU 7/2021 (HPP)
+    status: terverifikasi
+
 pelaporan:
   - id: carf
     dasar_hukum: PMK 108/2025
